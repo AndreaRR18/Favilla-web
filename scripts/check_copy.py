@@ -5,7 +5,8 @@ Runs after build.py and check_site.py. Stdlib only. Fails (exit 1) on:
   - copy that breaks the brand or store rules, in any language: exclamation
     marks, sparkle emoji, price promises, words App Store review flags
     (premium, subscription, discount…), anything about sleep sounds (off in
-    1.0), and "tu" in French (the app says "vous");
+    1.0), a flat "no AI" (true of the voice, not of the pictures), and "tu"
+    in French (the app says "vous");
   - built pages that lose the app's structure (see check_pages);
   - a RELEASE.md that points at pages the build doesn't produce.
 
@@ -54,7 +55,11 @@ DELETE_OVERCLAIM = ["everywhere", "ovunque", "partout", "überall", "todas parte
 # The privacy page must not describe features 1.0 doesn't ship.
 PRIVACY_FORBIDDEN = ["every sound", "ogni suono", "chaque son", "jeder klang", "cada sonido"]
 PRIVACY_FORBIDDEN_RE = [r"\bimport(ed|s)?\b", r"\bimporti\b", r"\bimportez\b", r"\bimportierst\b", r"\bimportas\b"]
-PRIVACY_SECTIONS = ("who", "data", "microphone", "sharing", "children", "deletion", "rights", "site")
+PRIVACY_SECTIONS = ("who", "data", "pictures", "microphone", "sharing", "children", "deletion", "rights", "site")
+
+# The voice is never made with AI, but the catalog pictures are: never a flat "no AI".
+FLAT_NO_AI = re.compile(r"\b(no|without) ai\b|\b(niente|nessuna|senza) ia\b|\bpas d['’]ia\b"
+                        r"|\b(sans|sin|ni) ia\b|\b(keine|ohne) ki\b", re.I)
 
 # Regexes (case-insensitive) that must never match, per language.
 FORBIDDEN_RE = {
@@ -76,6 +81,8 @@ def check_strings(strings):
                 for needle in needles:
                     if needle.lower() in low:
                         errors.append(f"{lang}: {key}: {rule} ({needle!r})")
+            if FLAT_NO_AI.search(value):
+                errors.append(f"{lang}: {key}: say the voice is never made with AI, not a flat 'no AI'")
             for needle in SYNC_OVERCLAIM:
                 if needle in low:
                     errors.append(f"{lang}: {key}: sync reaches one Apple Account, not the family ({needle!r})")
@@ -289,7 +296,7 @@ def check_privacy(rel, root, errors):
 
 
 FAQ = ("coming", "account", "where", "mic", "sum", "locked", "sync", "share", "long", "ai",
-       "languages", "fireflies", "delete")
+       "mistake", "languages", "fireflies", "delete")
 
 
 def check_support(rel, root, errors, config):
