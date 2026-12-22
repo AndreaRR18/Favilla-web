@@ -2,8 +2,6 @@
 
 Non è una pagina del sito: `build.py` pubblica solo `templates/` e `assets/`. Qui c'è tutto ciò che va incollato in App Store Connect per l'invio della 1.0, più cosa fare prima dell'invio e il giorno del lancio. `scripts/check_copy.py` verifica che ogni URL qui sotto abbia una pagina dietro.
 
-I campi tra parentesi quadre `[...]` sono ancora da compilare.
-
 ## URL
 
 L'inglese è alla radice, le altre lingue in una sottocartella.
@@ -17,7 +15,7 @@ L'inglese è alla radice, le altre lingue in una sottocartella.
 | Español | https://andrearr18.github.io/Favilla-web/es/privacy.html | https://andrearr18.github.io/Favilla-web/es/support.html |
 
 - **Marketing URL** (facoltativo): https://andrearr18.github.io/Favilla-web/
-- **Copyright:** `© 2026 [TITOLARE]`
+- **Copyright:** `© 2026 Andrea Rinaldi`
 - **Nell'app:** `LegalLinks.privacyPolicy` (repo iOS, `Library/Sources/About/LegalLinks.swift`) punta alla privacy in inglese (la pagina ha il selettore della lingua) e `LegalLinks.contactEmail` è lo stesso indirizzo di `config.json` → `contact_email`: se ne cambi uno, cambia anche l'altro.
 
 ## Titolare e stato di "trader" UE
@@ -26,7 +24,7 @@ Apple li chiede per lo stato di trader (Digital Services Act) e li mostra nella 
 
 **Questo repo è pubblico:** indirizzo e telefono si scrivono solo in App Store Connect, mai in questo file né in `config.json`.
 
-- Titolare (nome o ragione sociale): da mettere in `config.json` → `publisher_name` e in App Store Connect.
+- Titolare: Andrea Rinaldi (già in `config.json` → `publisher_name`); va indicato anche in App Store Connect.
 - Email: strofa.tarsali.3p@icloud.com (già in `config.json`).
 - Indirizzo e telefono: solo in App Store Connect.
 
@@ -88,7 +86,7 @@ Il sito descrive come già presenti queste modifiche dell'app. Le prime tre sono
 
 ## Prima di inviare
 
-1. Compilare `config.json` → `publisher_name`. La build mostra un segnaposto rosso finché è vuoto, e rifiuta un `app_store_url` senza titolare ed email.
+1. `config.json` → `publisher_name` è compilato: controllare che coincida con il titolare in App Store Connect. La build mostra un segnaposto rosso se è vuoto, e rifiuta un `app_store_url` senza titolare ed email.
 2. In App Store Connect: titolare, copyright, e indirizzo e telefono per lo stato di trader (solo lì, non in questo repo).
 3. Far rileggere a un madrelingua i testi FR, DE ed ES di privacy e supporto.
 4. Rileggere la privacy contro la build che si invia: se cambia un comportamento (acquisti, suoni per dormire, analisi), cambiano insieme la pagina, la data in testa e l'etichetta App Privacy.
