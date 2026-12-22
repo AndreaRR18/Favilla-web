@@ -50,18 +50,12 @@
     "caption": "{country} · {author}, {year}",
     "footnote": "…et 40 autres, en cinq langues. L'une d'elles sera peut-être l'histoire de ce soir."
   },
-  "forest": {
-    "title": "Forêt",
-    "body": "Une petite forêt de nuit pleine de lucioles. Touchez-en une et elle s'allume avec un son de clochette. Secouez le téléphone et elles se rassemblent toutes au centre, puis repartent se promener."
-  },
   "app": {
     "title": "Dans l'app",
     "stories_t": "Histoires",
     "stories_b": "Chaque histoire que vous avez racontée, rangée comme sur votre propre étagère, avec un lecteur fait pour le noir, pas pour le bureau.",
     "catalog_t": "Catalogue",
     "catalog_b": "46 contes classiques prêts pour votre voix. Cherchez par titre, filtrez par pays, marquez ceux déjà lus ou enregistrés.",
-    "forest_t": "Forêt",
-    "forest_b": "Des lucioles de cinq couleurs, seulement la nuit. Un seul interrupteur dans À propos les éteint toutes.",
     "about_t": "À propos",
     "about_b": "Pourquoi Favilla existe, raconté simplement : ce que dit la recherche sur la voix d'un parent, et ce que promet l'app."
   },
@@ -88,7 +82,7 @@
   },
   "privacy_page": {
     "title": "Politique de confidentialité",
-    "updated": "Mise à jour le 16 novembre 2026 · App 1.0",
+    "updated": "Mise à jour le 22 décembre 2026 · App 1.0",
     "intro": "Favilla est faite pour garder la voix de votre famille là où elle doit rester : en famille. Voici exactement ce qu'elle conserve, où, et ce qu'elle ne fait pas.",
     "toc_t": "Sur cette page",
     "who_t": "Qui sommes-nous",
@@ -104,7 +98,7 @@
     "data_r2a": "Textes d'histoires que vous écrivez ou collez",
     "data_r2b": "Les lire pendant l'enregistrement",
     "data_r2c": "Comme ci-dessus",
-    "data_r3a": "Préférences : langue, introduction déjà vue, interrupteur Lucioles, volume des sons des jeux",
+    "data_r3a": "Préférences : langue, introduction déjà vue, interrupteur Lucioles",
     "data_r3b": "Mémoriser vos choix",
     "data_r3c": "Sur l'appareil uniquement",
     "data_note": "Les données dans iCloud se trouvent dans votre compte Apple, gérées par Apple selon ses conditions ; le développeur n'y a pas accès. Sans iCloud, tout reste sur l'appareil et se synchronise plus tard. Pour garder vos appareils à jour, iOS peut utiliser des notifications silencieuses d'Apple : elles ne contiennent aucune de vos données et nous ne les recevons pas.",
@@ -116,7 +110,7 @@
     "dont_t": "Ce que nous ne faisons pas",
     "dont_p": "Nous ne suivons pas votre activité, ne créons pas de profils, n'utilisons pas d'identifiants publicitaires, ne partageons pas de données avec des tiers et n'accédons ni à votre position, ni à vos photos, ni à vos contacts. Ni serveur, ni compte, ni analyse, ni code tiers. L'app ne lit le presse-papiers que lorsque vous touchez Coller. Ni voix de synthèse ni IA : l'audio est uniquement ce que vous enregistrez.",
     "children_t": "Enfants",
-    "children_p": "Favilla est une app où un parent enregistre des histoires qu'un enfant écoute ensuite. Le microphone est celui du parent, les données restent dans son iCloud privé, et le développeur ne collecte rien auprès de l'enfant. Les liens vers l'extérieur (vers cette politique), les achats et le partage sont derrière un contrôle parental : la somme de deux nombres à deux chiffres. Les jeux de la Forêt n'ont ni liens, ni achats, ni publicité.",
+    "children_p": "Favilla est une app où un parent enregistre des histoires qu'un enfant écoute ensuite. Le microphone est celui du parent, les données restent dans son iCloud privé, et le développeur ne collecte rien auprès de l'enfant. Les liens vers l'extérieur (vers cette politique), les achats et le partage sont derrière un contrôle parental : la somme de deux nombres à deux chiffres.",
     "retain_t": "Conservation et suppression",
     "retain_p": "Supprimez une histoire dans l'app et elle disparaît de l'appareil et, via iCloud, de vos autres appareils. Désinstaller l'app supprime les données locales ; pour supprimer les données iCloud, allez dans Réglages › votre nom › iCloud › Gérer le stockage › Favilla. Nous ne conservons aucune copie, car nous ne recevons aucune donnée.",
     "diag_t": "Diagnostic",
@@ -157,9 +151,7 @@
     "faq_languages_q": "Quelles langues parle-t-elle ?",
     "faq_languages_a": "Français, anglais, italien, allemand et espagnol. La langue se change dans À propos.",
     "faq_fireflies_q": "Puis-je éteindre les lucioles ?",
-    "faq_fireflies_a": "Oui. Dans À propos, il y a l'interrupteur Lucioles. Éteint, il n'y en a plus sur les pages des histoires ni pendant l'enregistrement, et la forêt reste sans lucioles.",
-    "faq_forest_q": "La Forêt n'affiche rien",
-    "faq_forest_a": "La forêt demande l'apparence sombre et l'interrupteur Lucioles activé dans À propos.",
+    "faq_fireflies_a": "Oui. Dans À propos, il y a l'interrupteur Lucioles. Éteint, il n'y en a plus sur les pages des histoires ni pendant l'enregistrement.",
     "faq_delete_q": "Comment supprimer quelque chose ?",
     "faq_delete_a": "Supprimez une histoire dans l'app (faites-la glisser dans la Bibliothèque) et elle disparaît de l'appareil et, via iCloud, de vos autres appareils. Une sauvegarde iCloud plus ancienne de l'appareil peut encore la contenir jusqu'à ce qu'elle soit remplacée. Désinstaller efface la partie locale ; iCloud se gère dans Réglages › votre nom › iCloud › Gérer le stockage.",
     "contact_t": "Écrivez-nous",

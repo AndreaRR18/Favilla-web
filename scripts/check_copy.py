@@ -34,6 +34,10 @@ FORBIDDEN = {
     "price promise": ["stays that way", "resterà così", "ça ne changera pas", "bleibt so",
                       "seguirá así", "free forever", "per sempre gratis",
                       "every corner", "ogni angolo", "chaque coin", "jeder winkel", "cada rincón"],
+    # the Forest tab and its games were removed from the app
+    "removed games": ["forest games", "game sound", "giochi della foresta", "suoni dei giochi",
+                      "jeux de la forêt", "sons des jeux", "spiele im wald", "spielgeräusche",
+                      "juegos del bosque", "sonidos de los juegos"],
     # sparkles read as "AI"
     "sparkle": ["✨", "⭐", "🌟", "💫"],
 }
@@ -189,9 +193,10 @@ def built_pages(out):
     return pages
 
 
-RETIRED_CLASSES = {"reveal", "glass", "grid-3", "grid-4", "kicker"}  # the old landing-page look
+# the old landing-page look, and the night forest card (the app has no Forest any more)
+RETIRED_CLASSES = {"reveal", "glass", "grid-3", "grid-4", "kicker", "forest", "forest-tall", "forest-fly"}
 TAB_LABEL_MAX = 11  # longest label that fits a tab at 375 px ("Datenschutz")
-CALM_SELECTORS = (".sky .fly", ".forest-fly", ".faq summary svg")
+CALM_SELECTORS = (".sky .fly", ".faq summary svg")
 
 
 def check_shell(rel, root, errors):
@@ -246,12 +251,12 @@ def count(root, ident, *args, **kwargs):
 
 
 def check_home(rel, root, errors):
-    """The home is built from app screens: recording phone, catalog list, forest."""
+    """The home is built from app screens: recording phone, catalog list, tabs."""
     if not root.all("h1", cls="large-title"):
         errors.append(f"{rel}: no h1.large-title")
     if len(root.all("div", cls="phone")) != 1:
         errors.append(f"{rel}: expected one recording phone (div.phone)")
-    expected = {"how": 3, "catalog": 6, "app": 4, "privacy": 4}
+    expected = {"how": 3, "catalog": 6, "app": 3, "privacy": 4}
     for ident, want in expected.items():
         got = count(root, ident, cls="row")
         if got != want:
@@ -263,8 +268,6 @@ def check_home(rel, root, errors):
     links = privacy.all("a", cls="row link") if privacy else []
     if len(links) != 1 or links[0].attrs.get("href") != "privacy.html":
         errors.append(f"{rel}: #privacy needs one a.row.link to privacy.html")
-    if len(root.all(cls="forest")) != 1:
-        errors.append(f"{rel}: expected one .forest")
     for gone in ("idea", "why"):
         if root.by_id(gone):
             errors.append(f"{rel}: section #{gone} was retired")
@@ -286,7 +289,7 @@ def check_privacy(rel, root, errors):
 
 
 FAQ = ("coming", "account", "where", "mic", "sum", "locked", "sync", "share", "long", "ai",
-       "languages", "fireflies", "forest", "delete")
+       "languages", "fireflies", "delete")
 
 
 def check_support(rel, root, errors, config):
@@ -313,9 +316,9 @@ def check_support(rel, root, errors, config):
 
 def check_404(root, errors, base_path):
     """404 is served for any missing path, at any depth: only root-relative URLs."""
-    forest = root.all(cls="forest")
-    if len(forest) != 1 or not forest[0].all("h1"):
-        errors.append("404.html: the h1 belongs inside the night forest card")
+    home = [a for a in root.all("a", cls="row link") if a.attrs.get("href") == base_path]
+    if len(home) != 1:
+        errors.append("404.html: expected one a.row.link back to the home")
     for node in root.walk():
         for attr in ("href", "src"):
             url = node.attrs.get(attr)

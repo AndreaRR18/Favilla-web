@@ -40,7 +40,6 @@ Apple li chiede per lo stato di trader (Digital Services Act) e li mostra nella 
 
 - Nessuna pubblicità, nessuna analisi, nessun SDK di terzi, nessun dato raccolto dai bambini.
 - Link esterni (la privacy policy), condivisione e Impostazioni sono dietro un controllo parentale: la somma di due numeri a due cifre. La 1.0 non ha acquisti.
-- I giochi della Foresta non hanno link, acquisti né pubblicità.
 - Fascia d'età da scegliere in App Store Connect: consigliata **5 anni e meno**.
 
 ## Note per il reviewer (da incollare, in inglese)

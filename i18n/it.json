@@ -50,18 +50,12 @@
     "caption": "{country} · {author}, {year}",
     "footnote": "…e altre 40, in cinque lingue. Una di queste potrebbe essere la storia di stasera."
   },
-  "forest": {
-    "title": "Foresta",
-    "body": "Una piccola foresta notturna piena di lucciole. Ne tocchi una e si accende con un suono di campanella. Scuoti il telefono e si raccolgono tutte al centro, poi tornano a vagare."
-  },
   "app": {
     "title": "Dentro l'app",
     "stories_t": "Storie",
     "stories_b": "Ogni storia che hai raccontato, tenuta come uno scaffale tutto tuo, con un lettore fatto per il buio, non per la scrivania.",
     "catalog_t": "Catalogo",
     "catalog_b": "46 fiabe classiche pronte per la tua voce. Cerca per titolo, filtra per paese, segna quelle lette o già registrate.",
-    "forest_t": "Foresta",
-    "forest_b": "Lucciole di cinque colori, solo di notte. Un solo interruttore in Info le spegne tutte.",
     "about_t": "Info",
     "about_b": "Perché esiste Favilla, raccontato in modo semplice: cosa dice la ricerca sulla voce di un genitore, e cosa promette l'app."
   },
@@ -88,7 +82,7 @@
   },
   "privacy_page": {
     "title": "Informativa sulla privacy",
-    "updated": "Aggiornata il 16 novembre 2026 · App 1.0",
+    "updated": "Aggiornata il 22 dicembre 2026 · App 1.0",
     "intro": "Favilla nasce per tenere la voce della tua famiglia dove deve stare: in famiglia. Qui c'è esattamente cosa conserva, dove, e cosa non fa.",
     "toc_t": "In questa pagina",
     "who_t": "Chi siamo",
@@ -104,7 +98,7 @@
     "data_r2a": "Testi delle storie che scrivi o incolli",
     "data_r2b": "Leggerli mentre registri",
     "data_r2c": "Come sopra",
-    "data_r3a": "Preferenze: lingua, introduzione già vista, interruttore Lucciole, volume dei suoni dei giochi",
+    "data_r3a": "Preferenze: lingua, introduzione già vista, interruttore Lucciole",
     "data_r3b": "Ricordare le tue scelte",
     "data_r3c": "Solo sul dispositivo",
     "data_note": "I dati in iCloud stanno nel tuo account Apple, gestiti da Apple secondo i suoi termini; lo sviluppatore non vi ha accesso. Senza iCloud, tutto resta sul dispositivo e si sincronizza dopo. Per tenere allineati i tuoi dispositivi iOS può usare notifiche silenziose di Apple: non contengono i tuoi dati e noi non le riceviamo.",
@@ -116,7 +110,7 @@
     "dont_t": "Cosa non facciamo",
     "dont_p": "Non tracciamo la tua attività, non creiamo profili, non usiamo identificativi pubblicitari, non condividiamo dati con terzi, non accediamo a posizione, foto o contatti. Niente server, account, analisi o codice di terzi. L'app legge gli appunti solo quando tocchi Incolla. Niente voci sintetiche, niente IA: l'audio è solo quello che registri tu.",
     "children_t": "Bambini",
-    "children_p": "Favilla è un'app in cui un genitore registra storie che poi un bambino ascolta. Il microfono è del genitore, i dati restano nel suo iCloud privato, e lo sviluppatore non raccoglie nulla dal bambino. I link fuori dall'app (verso questa informativa), gli acquisti e la condivisione sono dietro un controllo parentale: la somma di due numeri a due cifre. I giochi della Foresta non hanno link, acquisti né pubblicità.",
+    "children_p": "Favilla è un'app in cui un genitore registra storie che poi un bambino ascolta. Il microfono è del genitore, i dati restano nel suo iCloud privato, e lo sviluppatore non raccoglie nulla dal bambino. I link fuori dall'app (verso questa informativa), gli acquisti e la condivisione sono dietro un controllo parentale: la somma di due numeri a due cifre.",
     "retain_t": "Conservazione e cancellazione",
     "retain_p": "Elimini una storia nell'app e sparisce dal dispositivo e, tramite iCloud, dagli altri tuoi dispositivi. Disinstallare cancella i dati locali; quelli in iCloud si cancellano da Impostazioni › il tuo nome › iCloud › Gestisci spazio › Favilla. Non teniamo copie, perché non riceviamo dati.",
     "diag_t": "Diagnostica",
@@ -157,9 +151,7 @@
     "faq_languages_q": "In che lingue parla?",
     "faq_languages_a": "Italiano, inglese, francese, tedesco e spagnolo. La lingua si cambia in Info.",
     "faq_fireflies_q": "Posso spegnere le lucciole?",
-    "faq_fireflies_a": "Sì. In Info c'è l'interruttore Lucciole. Spento, non ce ne sono sulle pagine delle storie né mentre registri, e la foresta resta senza lucciole.",
-    "faq_forest_q": "La Foresta non mostra niente",
-    "faq_forest_a": "La foresta richiede l'aspetto scuro e l'interruttore Lucciole attivo in Info.",
+    "faq_fireflies_a": "Sì. In Info c'è l'interruttore Lucciole. Spento, non ce ne sono sulle pagine delle storie né mentre registri.",
     "faq_delete_q": "Come elimino qualcosa?",
     "faq_delete_a": "Elimina una storia nell'app (scorrila via nella Libreria) e sparisce dal dispositivo e, tramite iCloud, dagli altri tuoi dispositivi. Un backup iCloud del dispositivo fatto prima può contenerla ancora finché non viene sostituito. Disinstallare cancella la parte locale; iCloud si gestisce da Impostazioni › il tuo nome › iCloud › Gestisci spazio.",
     "contact_t": "Scrivici",

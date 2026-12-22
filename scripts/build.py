@@ -9,7 +9,7 @@ Design tokens mirror the iOS DesignSystem package (dark-first, warm amber,
 it in FireflyField: a bright dot with three flat concentric rings. Never
 sparkle icons (they read as "AI") and never flames or insect drawings.
 Pages are drawn with the app's components (grouped lists, glass tab bar,
-the recording phone, the night forest); see README "Design".
+the recording phone); see README "Design".
 Run:  python3 scripts/build.py [--out _site] [--dry-run]
 """
 
@@ -185,7 +185,6 @@ ICONS = {
     "sun": f'<g {_STROKE}><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g>',
     "book": '<path d="M2.5 5.2c3-1.1 6.2-.9 8.7.8v14c-2.6-1.6-5.7-1.8-8.7-.8Zm19 0c-3-1.1-6.2-.9-8.7.8v14c2.6-1.6 5.7-1.8 8.7-.8Z"/>',
     "books": '<rect x="3" y="4" width="4" height="16" rx="1"/><rect x="8.5" y="7" width="4" height="13" rx="1"/><path d="m14.2 6.4 3.6-1 3.7 13.6-3.6 1Z"/>',
-    "tree": '<path d="M12 2.5a5 5 0 0 1 4.8 3.6A4.5 4.5 0 0 1 17 15h-4v6.5h-2V15H7a4.5 4.5 0 0 1 .2-8.9A5 5 0 0 1 12 2.5Z"/>',
     "info": '<path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Zm-1.2 8v7h2.4v-7Zm1.2-4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/>',
     "shield": '<path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6Z"/>',
     "person_slash": f'<g {_STROKE}><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0M3.5 3.5l17 17"/></g>',
@@ -238,51 +237,6 @@ def lang_menu_html(i18n, lang, href_for):
 def back_link_html(i18n, href):
     return (f'<a class="back" href="{href}" aria-label="{esc(i18n["a11y.back"])}">'
             f'{icon("back")}<span>{esc(i18n["brand.name"])}</span></a>')
-
-# The Forest tab, drawn the way FireflyForestView draws it at night: a sky
-# gradient, a haloed moon, stars, three rows of pine silhouettes, and fireflies
-# in the five palette colours (Color+Forest.swift).
-FOREST = {
-    "sky_top": "#070B1A", "sky_bottom": "#17243D", "moon": "#EDE7D2",
-    "far": "#12202F", "mid": "#0C1722", "near": "#060D14",
-    "palette": ["#C4923F", "#7FE08A", "#6FD6E8", "#F08AC8", "#B592F0"],
-}
-FOREST_STARS = [(22, 40), (58, 92), (96, 30), (128, 76), (150, 18), (176, 120), (214, 52), (246, 98),
-                (38, 150), (88, 174), (122, 138), (232, 162), (70, 60), (190, 82), (260, 30), (12, 110)]
-
-
-def _ridge(base, peaks, height, color, width=720, depth=380):
-    """One row of pines across the card: a jagged ridge of triangles."""
-    step = width / peaks
-    pts = [f"0 {depth}", f"0 {base}"]
-    for n in range(peaks):
-        x = n * step
-        h = height * (0.7 + 0.3 * ((n * 37) % 10) / 10)
-        pts += [f"{x + step / 2:.0f} {base - h:.0f}", f"{x + step:.0f} {base}"]
-    pts.append(f"{width} {depth}")
-    return f'<path fill="{color}" d="M{"L".join(pts)}Z"/>'
-
-
-# (x, y, core radius, palette index) on the 720x380 card
-FOREST_CARD_FLIES = [(140, 200, 3, 0), (330, 225, 3, 1), (455, 180, 3, 2), (560, 250, 3, 3),
-                     (250, 290, 3, 4), (660, 300, 2.4, 0), (60, 255, 2.4, 2), (400, 300, 2.4, 3)]
-
-
-def forest_card_svg():
-    """The Forest tab at night as a wide card: moon, stars, three ridges of
-    pines and fireflies in the five colours (Color+Forest.swift)."""
-    f = FOREST
-    stars = "".join(f'<circle cx="{x * 2.6:.0f}" cy="{y * 0.9:.0f}" r="1"/>' for x, y in FOREST_STARS[:10])
-    flies = "".join(_mark_svg(x, y, r, cls="forest-fly", color=f["palette"][hue])
-                    for x, y, r, hue in FOREST_CARD_FLIES)
-    return (
-        '<svg class="scene" viewBox="0 0 720 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
-        f'<g fill="{f["moon"]}" opacity="0.55">{stars}</g>'
-        f'<g fill="{f["moon"]}"><circle cx="620" cy="70" r="48" fill-opacity="0.06"/>'
-        '<circle cx="620" cy="70" r="26"/></g>'
-        + _ridge(300, 9, 90, f["far"]) + _ridge(330, 8, 75, f["mid"]) + _ridge(362, 10, 60, f["near"])
-        + flies + '</svg>')
-
 
 def catalog_rows_html(lang, caption):
     """The landing page's catalog: rows drawn like the app's catalog list."""
@@ -604,7 +558,6 @@ def build(config, strings, out_dir):
     if os.path.isdir(assets_src):
         shutil.copytree(assets_src, assets_dest, dirs_exist_ok=True)
     drawings = {f"icon_{name}": icon(name) for name in ICONS}
-    drawings["forest_card"] = forest_card_svg()
     drawings["icon_chev"] = icon("chevron", "chev")
     versions = {
         "v_css": file_version(os.path.join(assets_src, "css", "site.css")),
@@ -723,7 +676,7 @@ def build(config, strings, out_dir):
                 ctx["footer_privacy"] = path_prefix + "privacy.html"
                 ctx["footer_support"] = path_prefix + "support.html"
 
-            # icons and the forest card (built once)
+            # icons (built once)
             ctx.update(drawings)
 
             # store badge
