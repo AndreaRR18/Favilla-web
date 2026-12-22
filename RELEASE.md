@@ -2,8 +2,6 @@
 
 Non è una pagina del sito: `build.py` pubblica solo `templates/` e `assets/`. Qui c'è tutto ciò che va incollato in App Store Connect per l'invio della 1.0, più cosa fare prima dell'invio e il giorno del lancio. `scripts/check_copy.py` verifica che ogni URL qui sotto abbia una pagina dietro.
 
-I campi tra parentesi quadre `[...]` sono ancora da compilare.
-
 ## URL
 
 L'inglese è alla radice, le altre lingue in una sottocartella.
@@ -17,8 +15,8 @@ L'inglese è alla radice, le altre lingue in una sottocartella.
 | Español | https://andrearr18.github.io/Favilla-web/es/privacy.html | https://andrearr18.github.io/Favilla-web/es/support.html |
 
 - **Marketing URL** (facoltativo): https://andrearr18.github.io/Favilla-web/
-- **Copyright:** `© 2026 [TITOLARE]`
-- **Nell'app:** `LegalLinks.privacyPolicy` (repo iOS, `Library/Sources/About/LegalLinks.swift`) va impostato sull'URL della privacy in inglese, o su quello della lingua dell'utente se l'app lo sceglie per lingua.
+- **Copyright:** `© 2026 Andrea Rinaldi`
+- **Nell'app:** `LegalLinks.privacyPolicy` (repo iOS, `Library/Sources/About/LegalLinks.swift`) punta alla privacy in inglese (la pagina ha il selettore della lingua) e `LegalLinks.contactEmail` è lo stesso indirizzo di `config.json` → `contact_email`: se ne cambi uno, cambia anche l'altro.
 
 ## Titolare e stato di "trader" UE
 
@@ -26,7 +24,7 @@ Apple li chiede per lo stato di trader (Digital Services Act) e li mostra nella 
 
 **Questo repo è pubblico:** indirizzo e telefono si scrivono solo in App Store Connect, mai in questo file né in `config.json`.
 
-- Titolare (nome o ragione sociale): da mettere in `config.json` → `publisher_name` e in App Store Connect.
+- Titolare: Andrea Rinaldi (già in `config.json` → `publisher_name`); va indicato anche in App Store Connect.
 - Email: strofa.tarsali.3p@icloud.com (già in `config.json`).
 - Indirizzo e telefono: solo in App Store Connect.
 
@@ -39,8 +37,9 @@ Apple li chiede per lo stato di trader (Digital Services Act) e li mostra nella 
 ## Kids
 
 - Nessuna pubblicità, nessuna analisi, nessun SDK di terzi, nessun dato raccolto dai bambini.
-- Link esterni (la privacy policy), condivisione e Impostazioni sono dietro un controllo parentale: la somma di due numeri a due cifre. La 1.0 non ha acquisti.
-- Fascia d'età da scegliere in App Store Connect: consigliata **5 anni e meno**.
+- Link esterni (la privacy policy), pulsante "Scrivici", condivisione e Impostazioni sono dietro un controllo parentale: la somma di due numeri a due cifre. La 1.0 non ha acquisti.
+- Immagini delle favole generate con l'IA prima di essere incluse nell'app; si nascondono in Info › Illustrazioni. La voce non è mai sintetica né creata con l'IA.
+- Fascia d'età ed età calcolata: **da decidere**. Le favole ora seguono i finali originali (morti, lupi, streghe, punizioni), quindi "5 anni e meno" non è più scontata, e un'età calcolata di 13+ esclude la categoria Kids. Prima di rispondere al questionario leggi "Valutazione età" in `docs/app-store-metadata.md` del repo iOS.
 
 ## Note per il reviewer (da incollare, in inglese)
 
@@ -57,8 +56,16 @@ or leaves the app; iOS shows the microphone indicator and a Live Activity
 with Pause and Finish.
 
 Parental gate (sum of two two-digit numbers): About › Privacy › privacy
-policy link; Share in the player; Record › microphone denied › Open
+policy link; About › The stories › Write to us (opens a new email to the
+developer); Share in the player; Record › microphone denied › Open
 Settings.
+
+AI-generated pictures: the illustrations in the catalog tales were
+generated with AI before being included in the app, and this is disclosed
+in About › Illustrations, where the "Show in stories" switch hides them.
+The app generates nothing itself and sends nothing to AI services. The
+voice is never synthetic and never made with AI: the audio is only what
+the parent records.
 
 Silent remote notifications and aps-environment are used only by CloudKit
 to sync the user's private database between their own devices. The
@@ -67,17 +74,19 @@ developer receives no tokens and no data.
 
 ## Da verificare nella build dell'app
 
-Il sito descrive come già presenti queste modifiche dell'app, che il 16 novembre 2026 erano ancora **non committate** sul branch `release-readiness` del repo iOS. Vanno committate e incluse nella build che si invia; se una manca, la risposta di supporto o la nota per il reviewer che la cita va cambiata prima di pubblicare.
+Il sito descrive come già presenti queste modifiche dell'app. Le prime tre sono su `main` del repo iOS; le ultime due il 22 dicembre 2026 erano ancora **non committate** sul branch `about-stories-and-ai-art`. Devono essere tutte nella build che si invia; se una manca, la pagina o la nota per il reviewer che la cita va cambiata prima dell'invio.
 
 | Comportamento | File nell'app | Dove lo cita il sito |
 |---|---|---|
 | Controllo parentale prima di "Apri Impostazioni" quando il microfono è negato | `App/Sources/App/Recording/RecordingScreen.swift`, `AppTabViewStore*.swift` | supporto `faq_mic_a`, `faq_sum_a`; note per il reviewer |
 | Limiti di 100 caratteri (titolo) e 20.000 (testo) | `Library/Sources/StoryCatalog/CreateStoryStore.swift` | supporto `faq_long_a` |
 | Pulizia dei file audio orfani dopo una cancellazione su un altro dispositivo | `Favilla/FavillaApp.swift` | privacy `retain_p`, supporto `faq_delete_a` |
+| Info › Illustrazioni: avviso sulle immagini generate con l'IA e interruttore "Mostra nelle storie" | `Library/Sources/About/IllustrationsScreen.swift`, `DesignSystem/Sources/DesignSystem/Illustrations/` | home `catalog.footnote`; privacy `pictures_p`, `data_r3a`; supporto `faq_ai_a`; note per il reviewer |
+| Info › Le storie: pulsante "Scrivici" dietro il controllo parentale | `Library/Sources/About/StoriesInfoScreen.swift`, `StoriesInfoViewState.swift`, `LegalLinks.swift` | privacy `children_p`, `rights_p`; supporto `faq_mistake_a`, `faq_sum_a`; note per il reviewer |
 
 ## Prima di inviare
 
-1. Compilare `config.json` → `publisher_name`. La build mostra un segnaposto rosso finché è vuoto, e rifiuta un `app_store_url` senza titolare ed email.
+1. `config.json` → `publisher_name` è compilato: controllare che coincida con il titolare in App Store Connect. La build mostra un segnaposto rosso se è vuoto, e rifiuta un `app_store_url` senza titolare ed email.
 2. In App Store Connect: titolare, copyright, e indirizzo e telefono per lo stato di trader (solo lì, non in questo repo).
 3. Far rileggere a un madrelingua i testi FR, DE ed ES di privacy e supporto.
 4. Rileggere la privacy contro la build che si invia: se cambia un comportamento (acquisti, suoni per dormire, analisi), cambiano insieme la pagina, la data in testa e l'etichetta App Privacy.
