@@ -50,18 +50,12 @@
     "caption": "{country} · {author}, {year}",
     "footnote": "…y 40 más, en cinco idiomas. Uno de ellos puede ser el cuento de esta noche."
   },
-  "forest": {
-    "title": "Bosque",
-    "body": "Un pequeño bosque de noche lleno de luciérnagas. Toca una y se enciende con un sonido de campanilla. Agita el teléfono y todas se reúnen en el centro, y luego vuelven a vagar."
-  },
   "app": {
     "title": "Dentro de la app",
     "stories_t": "Historias",
     "stories_b": "Cada cuento que has contado, guardado como en una estantería tuya, con un reproductor hecho para la oscuridad, no para el escritorio.",
     "catalog_t": "Catálogo",
     "catalog_b": "46 cuentos clásicos listos para tu voz. Busca por título, filtra por país, marca los leídos o ya grabados.",
-    "forest_t": "Bosque",
-    "forest_b": "Luciérnagas de cinco colores, solo de noche. Un solo interruptor en Información las apaga todas.",
     "about_t": "Información",
     "about_b": "Por qué existe Favilla, contado sin vueltas: qué dice la investigación sobre la voz de un progenitor, y qué promete la app."
   },
@@ -88,7 +82,7 @@
   },
   "privacy_page": {
     "title": "Política de privacidad",
-    "updated": "Actualizada el 16 de noviembre de 2026 · App 1.0",
+    "updated": "Actualizada el 22 de diciembre de 2026 · App 1.0",
     "intro": "Favilla existe para que la voz de tu familia se quede donde debe: en familia. Aquí está exactamente qué guarda, dónde, y qué no hace.",
     "toc_t": "En esta página",
     "who_t": "Quiénes somos",
@@ -104,7 +98,7 @@
     "data_r2a": "Textos de cuentos que escribes o pegas",
     "data_r2b": "Leerlos mientras grabas",
     "data_r2c": "Igual que arriba",
-    "data_r3a": "Preferencias: idioma, introducción ya vista, interruptor Luciérnagas, volumen de los sonidos de los juegos",
+    "data_r3a": "Preferencias: idioma, introducción ya vista, interruptor Luciérnagas",
     "data_r3b": "Recordar tus elecciones",
     "data_r3c": "Solo en el dispositivo",
     "data_note": "Los datos en iCloud están en tu cuenta de Apple y los gestiona Apple según sus condiciones; el desarrollador no tiene acceso a ellos. Sin iCloud, todo se queda en el dispositivo y se sincroniza después. Para mantener tus dispositivos al día, iOS puede usar notificaciones silenciosas de Apple: no contienen tus datos y nosotros no las recibimos.",
@@ -116,7 +110,7 @@
     "dont_t": "Lo que no hacemos",
     "dont_p": "No rastreamos tu actividad, no creamos perfiles, no usamos identificadores publicitarios, no compartimos datos con terceros y no accedemos a tu ubicación, tus fotos ni tus contactos. Ni servidor, ni cuenta, ni análisis, ni código de terceros. La app solo lee el portapapeles cuando tocas Pegar. Ni voces sintéticas ni IA: el audio es solo lo que tú grabas.",
     "children_t": "Niños",
-    "children_p": "Favilla es una app en la que un padre o una madre graba cuentos que luego escucha un niño. El micrófono es del adulto, los datos se quedan en su iCloud privado, y el desarrollador no recopila nada del niño. Los enlaces fuera de la app (a esta política), las compras y la función de compartir están tras un control parental: la suma de dos números de dos cifras. Los juegos del Bosque no tienen enlaces, compras ni publicidad.",
+    "children_p": "Favilla es una app en la que un padre o una madre graba cuentos que luego escucha un niño. El micrófono es del adulto, los datos se quedan en su iCloud privado, y el desarrollador no recopila nada del niño. Los enlaces fuera de la app (a esta política), las compras y la función de compartir están tras un control parental: la suma de dos números de dos cifras.",
     "retain_t": "Conservación y eliminación",
     "retain_p": "Elimina un cuento en la app y desaparece del dispositivo y, mediante iCloud, de tus otros dispositivos. Desinstalar la app borra los datos locales; los de iCloud se borran en Ajustes › tu nombre › iCloud › Gestionar almacenamiento › Favilla. No guardamos copias, porque no recibimos ningún dato.",
     "diag_t": "Diagnóstico",
@@ -157,9 +151,7 @@
     "faq_languages_q": "¿En qué idiomas habla?",
     "faq_languages_a": "Español, inglés, italiano, francés y alemán. El idioma se cambia en Información.",
     "faq_fireflies_q": "¿Puedo apagar las luciérnagas?",
-    "faq_fireflies_a": "Sí. En Información está el interruptor Luciérnagas. Apagado, no hay ninguna en las páginas de los cuentos ni mientras grabas, y el bosque se queda sin luciérnagas.",
-    "faq_forest_q": "El Bosque no muestra nada",
-    "faq_forest_a": "El bosque necesita el aspecto oscuro y el interruptor Luciérnagas activado en Información.",
+    "faq_fireflies_a": "Sí. En Información está el interruptor Luciérnagas. Apagado, no hay ninguna en las páginas de los cuentos ni mientras grabas.",
     "faq_delete_q": "¿Cómo borro algo?",
     "faq_delete_a": "Borra un cuento en la app (deslízalo en la Biblioteca) y desaparece del dispositivo y, vía iCloud, de tus otros dispositivos. Una copia de seguridad de iCloud anterior del dispositivo puede contenerlo todavía hasta que se sustituya. Desinstalar limpia lo local; iCloud se gestiona en Ajustes › tu nombre › iCloud › Gestionar almacenamiento.",
     "contact_t": "Escríbenos",

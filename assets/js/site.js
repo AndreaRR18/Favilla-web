@@ -129,7 +129,7 @@
       }, 650);
     };
 
-    // Fireflies only come out at night, as in the app's forest: in light mode
+    // Fireflies only come out at night: in light mode
     // the companion isn't shown and its frame loop never runs.
     var isDay = function () { return root.dataset.theme === "light"; };
 

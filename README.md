@@ -123,9 +123,8 @@ landing page. The approved design is
   (Favilla, Catalog, Privacy, Support) at every width.
 - **The home** shows the app's recording screen in a phone, the catalog as
   the app lists it (each tale's emoji flattened to an amber silhouette), the
-  Forest as a night card in its own palette (`Color+Forest.swift`), the four
-  tabs, and "Privacy in 30 seconds". The phone and the forest stay dark in
-  both themes.
+  app's three tabs, and "Privacy in 30 seconds". The phone stays dark in both
+  themes.
 - **The firefly** (a core and three flat rings, as `FireflyField` draws it)
   is the dot on the wordmark's i, the Favilla tab, a few lights in the night
   sky and the companion that follows the cursor (mouse/trackpad, dark theme

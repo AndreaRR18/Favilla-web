@@ -50,18 +50,12 @@
     "caption": "{country} · {author}, {year}",
     "footnote": "…and 40 more, in five languages. One of them could be tonight's story."
   },
-  "forest": {
-    "title": "Forest",
-    "body": "A small night forest full of fireflies. Touch one and it lights up with a soft bell. Shake the phone and they all gather in the middle, then drift off again."
-  },
   "app": {
     "title": "Inside the app",
     "stories_t": "Stories",
     "stories_b": "Every story you have told, kept like a shelf of your own, with a player made for the dark, not the desk.",
     "catalog_t": "Catalog",
     "catalog_b": "46 classic tales ready for your voice. Search by title, filter by country, mark the ones you have read or recorded.",
-    "forest_t": "Forest",
-    "forest_b": "Fireflies in five colours, out only at night. One switch in About turns them all off.",
     "about_t": "About",
     "about_b": "Why Favilla exists, told plainly: what the research says about a parent's voice, and what the app promises."
   },
@@ -88,7 +82,7 @@
   },
   "privacy_page": {
     "title": "Privacy policy",
-    "updated": "Updated 16 November 2026 · App 1.0",
+    "updated": "Updated 22 December 2026 · App 1.0",
     "intro": "Favilla was built to keep your family's voice where it belongs: with your family. Here is exactly what it stores, where, and what it doesn't do.",
     "toc_t": "On this page",
     "who_t": "Who we are",
@@ -104,7 +98,7 @@
     "data_r2a": "Story texts you write or paste",
     "data_r2b": "Reading them while you record",
     "data_r2c": "Same as above",
-    "data_r3a": "Preferences: language, intro already seen, Fireflies switch, game sound volume",
+    "data_r3a": "Preferences: language, intro already seen, Fireflies switch",
     "data_r3b": "Remembering your choices",
     "data_r3c": "On your device only",
     "data_note": "Data in iCloud lives in your Apple account and is managed by Apple under its terms; the developer has no access to it. Without iCloud, everything stays on the device and syncs later. To keep your devices in step, iOS may use silent notifications from Apple: they contain none of your data and we don't receive them.",
@@ -116,7 +110,7 @@
     "dont_t": "What we don't do",
     "dont_p": "We don't track your activity, build profiles, use advertising identifiers, share data with third parties, or access your location, photos or contacts. There is no server, no account, no analytics and no third-party code. The app reads the clipboard only when you tap Paste. No synthetic voices, no AI: the audio is only what you record.",
     "children_t": "Children",
-    "children_p": "Favilla is an app where a parent records stories that a child then hears. The microphone is the parent's, the data stays in the parent's private iCloud, and the developer collects nothing from the child. Links out of the app (to this policy), purchases and sharing sit behind a parental gate: the sum of two two-digit numbers. The Forest games have no links, purchases or ads.",
+    "children_p": "Favilla is an app where a parent records stories that a child then hears. The microphone is the parent's, the data stays in the parent's private iCloud, and the developer collects nothing from the child. Links out of the app (to this policy), purchases and sharing sit behind a parental gate: the sum of two two-digit numbers.",
     "retain_t": "Retention and deletion",
     "retain_p": "Delete a story in the app and it disappears from your device and, through iCloud, from your other devices. Uninstalling removes local data; to delete iCloud data go to Settings › your name › iCloud › Manage Storage › Favilla. We keep no copies, because we receive no data.",
     "diag_t": "Diagnostics",
@@ -157,9 +151,7 @@
     "faq_languages_q": "Which languages does it speak?",
     "faq_languages_a": "English, Italian, French, German and Spanish. You change the language in About.",
     "faq_fireflies_q": "Can I turn the fireflies off?",
-    "faq_fireflies_a": "Yes. In About there is a Fireflies switch. Off means none on the story pages, none while you record, and a forest with no fireflies in it.",
-    "faq_forest_q": "The Forest shows nothing",
-    "faq_forest_a": "The forest needs the dark appearance, and the Fireflies switch in About turned on.",
+    "faq_fireflies_a": "Yes. In About there is a Fireflies switch. Off means none on the story pages and none while you record.",
     "faq_delete_q": "How do I delete something?",
     "faq_delete_a": "Delete a story in the app (swipe it away in the Library) and it disappears from the device and, through iCloud, from your other devices. An older iCloud Backup of the device may still hold it until that backup is replaced. Uninstalling clears the local side; iCloud lives in Settings › your name › iCloud › Manage Storage.",
     "contact_t": "Write to us",
