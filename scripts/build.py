@@ -78,9 +78,9 @@ TALES = [
     {
         "emoji": "🧺",
         "titles": {"it": "Cappuccetto Rosso", "en": "Little Red Riding Hood", "fr": "Le Petit Chaperon rouge", "de": "Rotkäppchen", "es": "Caperucita Roja"},
-        "author": {"it": "Charles Perrault", "en": "Charles Perrault", "fr": "Charles Perrault", "de": "Charles Perrault", "es": "Charles Perrault"},
-        "country": {"it": "Francia", "en": "France", "fr": "France", "de": "Frankreich", "es": "Francia"},
-        "year": {"it": "1697", "en": "1697", "fr": "1697", "de": "1697", "es": "1697"},
+        "author": {"it": "Fratelli Grimm", "en": "The Brothers Grimm", "fr": "Frères Grimm", "de": "Brüder Grimm", "es": "Hermanos Grimm"},
+        "country": {"it": "Germania", "en": "Germany", "fr": "Allemagne", "de": "Deutschland", "es": "Alemania"},
+        "year": {"it": "1812", "en": "1812", "fr": "1812", "de": "1812", "es": "1812"},
     },
     {
         "emoji": "🦢",
