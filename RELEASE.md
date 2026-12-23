@@ -34,12 +34,13 @@ Apple li chiede per lo stato di trader (Digital Services Act) e li mostra nella 
 - **Tracking: No.**
 - Motivo: le registrazioni e i testi restano sul dispositivo o nel database privato iCloud dell'utente, a cui lo sviluppatore non ha accesso. Nessun SDK di terzi, nessuna analisi, nessun identificativo, nessun account, nessun server.
 
-## Kids
+## Categoria ed età
 
+- **Categoria: Libri**, non Kids (deciso il 22 dicembre 2026). Non c'è quindi nessuna fascia d'età da scegliere. Categoria secondaria facoltativa: Lifestyle.
+- **Valutazione età:** il questionario resta da aggiornare prima dell'invio. Le favole seguono i finali originali (morti, lupi, streghe, punizioni) e otto citano vino, tabacco o ubriachezza: secondo le note del repo iOS la risposta "infrequente" su alcol e tabacco porta a 13+. Dettagli in "Valutazione età", `docs/app-store-metadata.md` del repo iOS.
 - Nessuna pubblicità, nessuna analisi, nessun SDK di terzi, nessun dato raccolto dai bambini.
-- Link esterni (la privacy policy), pulsante "Scrivici", condivisione e Impostazioni sono dietro un controllo parentale: la somma di due numeri a due cifre. La 1.0 non ha acquisti.
+- Il controllo parentale (la somma di due numeri a due cifre) resta anche fuori da Kids: sta davanti a link esterni (la privacy policy), pulsante "Scrivici", condivisione e Impostazioni. La 1.0 non ha acquisti.
 - Immagini delle favole generate con l'IA prima di essere incluse nell'app; si nascondono in Info › Illustrazioni. La voce non è mai sintetica né creata con l'IA.
-- Fascia d'età ed età calcolata: **da decidere**. Le favole ora seguono i finali originali (morti, lupi, streghe, punizioni), quindi "5 anni e meno" non è più scontata, e un'età calcolata di 13+ esclude la categoria Kids. Prima di rispondere al questionario leggi "Valutazione età" in `docs/app-store-metadata.md` del repo iOS.
 
 ## Note per il reviewer (da incollare, in inglese)
 
@@ -74,7 +75,7 @@ developer receives no tokens and no data.
 
 ## Da verificare nella build dell'app
 
-Il sito descrive come già presenti queste modifiche dell'app. Le prime tre sono su `main` del repo iOS; le ultime due il 22 dicembre 2026 erano ancora **non committate** sul branch `about-stories-and-ai-art`. Devono essere tutte nella build che si invia; se una manca, la pagina o la nota per il reviewer che la cita va cambiata prima dell'invio.
+Il sito descrive come già presenti queste modifiche dell'app. Le prime tre sono su `main` del repo iOS; le ultime tre sono committate sul branch `about-stories-and-ai-art`, che il 23 dicembre 2026 **non era ancora unito a `main`**. Devono essere tutte nella build che si invia; se una manca, la pagina o la nota per il reviewer che la cita va cambiata prima dell'invio.
 
 | Comportamento | File nell'app | Dove lo cita il sito |
 |---|---|---|
@@ -83,6 +84,7 @@ Il sito descrive come già presenti queste modifiche dell'app. Le prime tre sono
 | Pulizia dei file audio orfani dopo una cancellazione su un altro dispositivo | `Favilla/FavillaApp.swift` | privacy `retain_p`, supporto `faq_delete_a` |
 | Info › Illustrazioni: avviso sulle immagini generate con l'IA e interruttore "Mostra nelle storie" | `Library/Sources/About/IllustrationsScreen.swift`, `DesignSystem/Sources/DesignSystem/Illustrations/` | home `catalog.footnote`; privacy `pictures_p`, `data_r3a`; supporto `faq_ai_a`; note per il reviewer |
 | Info › Le storie: pulsante "Scrivici" dietro il controllo parentale | `Library/Sources/About/StoriesInfoScreen.swift`, `StoriesInfoViewState.swift`, `LegalLinks.swift` | privacy `children_p`, `rights_p`; supporto `faq_mistake_a`, `faq_sum_a`; note per il reviewer |
+| Favole con i finali originali, in tutte e 5 le lingue | `Models/Sources/StoredModels/Resources/catalog-seed.json` | home `app.catalog_b`; supporto `faq_endings_a` |
 
 ## Prima di inviare
 
@@ -90,12 +92,12 @@ Il sito descrive come già presenti queste modifiche dell'app. Le prime tre sono
 2. In App Store Connect: titolare, copyright, e indirizzo e telefono per lo stato di trader (solo lì, non in questo repo).
 3. Far rileggere a un madrelingua i testi FR, DE ed ES di privacy e supporto.
 4. Rileggere la privacy contro la build che si invia: se cambia un comportamento (acquisti, suoni per dormire, analisi), cambiano insieme la pagina, la data in testa e l'etichetta App Privacy.
-5. Per un'app Kids conviene una rilettura finale di un legale: queste pagine non sono un parere legale.
+5. L'app non è in Kids, ma riguarda dei bambini. Conviene una rilettura finale di un legale: queste pagine non sono un parere legale.
 6. `python3 scripts/build.py --out _site && python3 scripts/check_site.py _site && python3 scripts/check_copy.py _site`, poi push su `main`.
 
 ## Il giorno del lancio
 
 1. Incollare l'URL dell'App Store in `config.json` → `app_store_url`: il badge diventa un link vero in tutte e 5 le lingue.
-2. Sostituire o togliere, in 5 lingue, la domanda di supporto "Quando possiamo iniziare a usarla?" (`support_page.faq_coming_*`). Il gate conta 14 domande: aggiornare `FAQ` in `scripts/check_copy.py` se si toglie.
+2. Sostituire o togliere, in 5 lingue, la domanda di supporto "Quando possiamo iniziare a usarla?" (`support_page.faq_coming_*`). Il gate conta 15 domande: aggiornare `FAQ` in `scripts/check_copy.py` se si toglie.
 3. Aggiornare la data in testa alla privacy se è cambiato qualcosa.
 4. Push su `main`: il workflow costruisce, controlla e pubblica.
