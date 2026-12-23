@@ -511,6 +511,15 @@ def page_set_url(base_url, page, lang):
 APP_STORE_URL = re.compile(r"""^https://apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[^/?#\s]+/)?id\d+(?:\?[^\s"'<>]*)?$""")
 
 
+def store_url_for(url, lang):
+    """The App Store page in the visitor's language. Without a country Apple's
+    web page falls back to the US store, which is right for English only."""
+    if not url or f"apps.apple.com/{lang}/" in url:
+        return url
+    country = "" if lang == "en" else lang + "/"
+    return f"https://apps.apple.com/{country}app/" + re.search(r"id\d+", url.split("/")[-1]).group()
+
+
 def validate_config(config):
     """Fail the build on a config that would ship a broken or unsafe site."""
     errors = []
@@ -680,12 +689,15 @@ def build(config, strings, out_dir):
             ctx.update(drawings)
 
             # store badge
-            store_url = config.get("app_store_url") or ""
+            store_url = store_url_for(config.get("app_store_url") or "", lang)
             ctx["badge_attributes"] = (
                 f'href="{esc(store_url)}" rel="noopener noreferrer"'
                 if store_url else 'href="#app" aria-disabled="true"')
             ctx["badge_label"] = ctx["hero.badge_label"]
             ctx["hero_badge_cta"] = ctx["hero.badge_cta"]
+            ctx["store_link"] = (
+                f'<p><a {ctx["badge_attributes"]}>{esc(i18n["hero.badge_cta"])}</a></p>'
+                if store_url else "")
 
             # home: the catalog list and the recording phone
             ctx["catalog_rows"] = catalog_rows_html(lang, i18n["catalog.caption"])
