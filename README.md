@@ -183,8 +183,8 @@ from the inside:
 ## Going live
 
 The site is already published. Everything App Store Connect needs — URLs per
-language, App Privacy answers, Kids notes, reviewer notes, the "before you
-submit" and "launch day" lists — is in `RELEASE.md`. In short:
+language, App Privacy answers, category and age notes, reviewer notes, the
+"before you submit" and "launch day" lists — is in `RELEASE.md`. In short:
 
 1. **Fill `config.json` → `publisher_name`** (`contact_email` is set). Until
    then the pages show a red placeholder, and the build *refuses* an App Store

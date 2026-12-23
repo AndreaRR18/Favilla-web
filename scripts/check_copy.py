@@ -296,7 +296,7 @@ def check_privacy(rel, root, errors):
 
 
 FAQ = ("coming", "account", "where", "mic", "sum", "locked", "sync", "share", "long", "ai",
-       "mistake", "languages", "fireflies", "delete")
+       "endings", "mistake", "languages", "fireflies", "delete")
 
 
 def check_support(rel, root, errors, config):
