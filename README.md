@@ -93,7 +93,7 @@ copy.
 | Field | Purpose |
 |---|---|
 | `base_url` | Canonical URL. Update if you add a custom domain (and add the `CNAME` file to `templates` handling). Also update after a repo rename. |
-| `app_store_url` | **Empty while the app is not on the App Store** — the download badge renders as "coming soon". Paste the App Store URL here at launch and it becomes a live download button everywhere. |
+| `app_store_url` | The app's App Store page, linked by the home badge and the first support answer. `store_url_for` in `scripts/build.py` turns it into the page for each site language (`/fr/`, `/de/`, `/es/`; no country for English). |
 | `contact_email` | Used in the footer, support page and privacy policy. Until set, a red placeholder is rendered so the gap is impossible to miss. |
 | `publisher_name` | "Published by" in the footer and privacy policy. Same placeholder behavior. |
 | `github_url` | Footer source link. |
@@ -189,13 +189,11 @@ language, App Privacy answers, category and age notes, reviewer notes, the
 1. **Fill `config.json` → `publisher_name`** (`contact_email` is set). Until
    then the pages show a red placeholder, and the build *refuses* an App Store
    link without both.
-2. **`app_store_url` stays empty until the app is approved.** The badge reads
-   "coming soon" meanwhile.
-3. **In the app**: set `LegalLinks.privacyPolicy` (iOS repo,
-   `Library/Sources/About/LegalLinks.swift`) to the privacy URL.
-4. **On launch day**: paste the App Store URL into `app_store_url`, replace the
-   "when can we use it" support answer in five languages, push.
-5. Optional: a custom domain (add a `CNAME` to the build output and update
+2. **`app_store_url` is set**: the app has been on the App Store since
+   23 December 2026. The badge and the first support answer link to it.
+3. **In the app**: `LegalLinks.privacyPolicy` (iOS repo,
+   `Library/Sources/About/LegalLinks.swift`) points at the privacy URL.
+4. Optional: a custom domain (add a `CNAME` to the build output and update
    `base_url`). Keep the github.io URLs working until App Store Connect points
    at the new ones.
 

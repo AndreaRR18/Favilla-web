@@ -37,7 +37,7 @@ Apple li chiede per lo stato di trader (Digital Services Act) e li mostra nella 
 ## Categoria ed età
 
 - **Categoria: Libri**, non Kids (deciso il 22 dicembre 2026). Non c'è quindi nessuna fascia d'età da scegliere. Categoria secondaria facoltativa: Lifestyle.
-- **Valutazione età:** il questionario resta da aggiornare prima dell'invio. Le favole seguono i finali originali (morti, lupi, streghe, punizioni) e otto citano vino, tabacco o ubriachezza: secondo le note del repo iOS la risposta "infrequente" su alcol e tabacco porta a 13+. Dettagli in "Valutazione età", `docs/app-store-metadata.md` del repo iOS.
+- **Valutazione età:** **13+** sulla scheda pubblicata (23 dicembre 2026). Le favole seguono i finali originali (morti, lupi, streghe, punizioni) e otto citano vino, tabacco o ubriachezza: secondo le note del repo iOS la risposta "infrequente" su alcol e tabacco porta a 13+. Dettagli in "Valutazione età", `docs/app-store-metadata.md` del repo iOS.
 - Nessuna pubblicità, nessuna analisi, nessun SDK di terzi, nessun dato raccolto dai bambini.
 - Il controllo parentale (la somma di due numeri a due cifre) resta anche fuori da Kids: sta davanti a link esterni (la privacy policy), pulsante "Scrivici", condivisione e Impostazioni. La 1.0 non ha acquisti.
 - Immagini delle favole generate con l'IA prima di essere incluse nell'app; si nascondono in Info › Illustrazioni. La voce non è mai sintetica né creata con l'IA.
@@ -95,9 +95,9 @@ Il sito descrive come già presenti queste modifiche dell'app. Le prime tre sono
 5. L'app non è in Kids, ma riguarda dei bambini. Conviene una rilettura finale di un legale: queste pagine non sono un parere legale.
 6. `python3 scripts/build.py --out _site && python3 scripts/check_site.py _site && python3 scripts/check_copy.py _site`, poi push su `main`.
 
-## Il giorno del lancio
+## Lancio
 
-1. Incollare l'URL dell'App Store in `config.json` → `app_store_url`: il badge diventa un link vero in tutte e 5 le lingue.
-2. Sostituire o togliere, in 5 lingue, la domanda di supporto "Quando possiamo iniziare a usarla?" (`support_page.faq_coming_*`). Il gate conta 15 domande: aggiornare `FAQ` in `scripts/check_copy.py` se si toglie.
-3. Aggiornare la data in testa alla privacy se è cambiato qualcosa.
-4. Push su `main`: il workflow costruisce, controlla e pubblica.
+La 1.0 è su App Store dal 23 dicembre 2026: https://apps.apple.com/it/app/favilla-favole-per-dormire/id6835366387
+
+- Il link sta in `config.json` → `app_store_url`. `build.py` lo adatta alla lingua della pagina, per il pulsante della home e per la prima risposta del supporto (`support_page.faq_download_*`).
+- A ogni nuova versione: rileggere la privacy contro la build e, se cambia qualcosa, aggiornarne la data in testa.
