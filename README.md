@@ -140,9 +140,12 @@ landing page. The approved design is
 - Only describe what the shipped build has: Sleep Sounds and purchases are
   off, folders and tags have no UI, and the site makes no promise about the
   price. `check_copy.py` enforces the wording.
-- Favicons, the touch icon and the social share image are generated at build
-  time in `scripts/build.py` (stdlib PNG writer, no image dependencies); the
-  SVG favicon in `assets/img/favicon.svg` mirrors the same drawing.
+- The favicons, the touch icon and the App Store button show the app icon
+  ("La voce": a sound wave whose lit bar is the "i" of Favilla). They are
+  static files in `assets/img/`, taken from the iOS repo's
+  `design/app-icon/`: when the icon changes there, replace them here.
+- The social share image is generated at build time in `scripts/build.py`
+  (stdlib PNG writer, no image dependencies).
 
 ## Deployment
 

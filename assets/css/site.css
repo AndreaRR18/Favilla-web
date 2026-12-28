@@ -290,7 +290,7 @@ header, main, footer { position: relative; z-index: 1; }
 .lead { margin-top: 18px; max-width: 34em; }
 .caption { font-size: 0.88rem; margin-top: 12px; }
 
-/* capsule: the App Store button, a glass pill with a firefly tile */
+/* capsule: the App Store button, a glass pill with the app icon */
 .capsule {
   display: inline-flex; align-items: center; gap: 12px; margin-top: 28px;
   padding: 10px 22px 10px 10px; border-radius: 999px;
@@ -299,7 +299,7 @@ header, main, footer { position: relative; z-index: 1; }
 a.capsule:hover { text-decoration: none; border-color: var(--line-strong); }
 .capsule[aria-disabled="true"] { cursor: default; }
 .capsule small { display: block; font-weight: 500; font-size: 0.74rem; color: var(--text-secondary); letter-spacing: 0.02em; }
-.capsule .tile { width: 38px; height: 38px; border-radius: 50%; }
+.capsule .app-icon { flex: none; width: 38px; height: 38px; }
 
 /* ── grouped list: the app's inset sections ────────────────────────────── */
 .section { padding-top: 48px; }
