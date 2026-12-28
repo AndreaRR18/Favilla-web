@@ -1,6 +1,6 @@
 # Favilla — valori per App Store Connect
 
-Non è una pagina del sito: `build.py` pubblica solo `templates/` e `assets/`. Qui c'è tutto ciò che va incollato in App Store Connect per l'invio della 1.0, più cosa fare prima dell'invio e il giorno del lancio. `scripts/check_copy.py` verifica che ogni URL qui sotto abbia una pagina dietro.
+Non è una pagina del sito: `build.py` pubblica solo `templates/` e `assets/`. Qui c'è tutto ciò che va incollato in App Store Connect per l'invio della 1.1, più cosa fare prima dell'invio e il giorno del lancio. `scripts/check_copy.py` verifica che ogni URL qui sotto abbia una pagina dietro.
 
 ## URL
 
@@ -32,20 +32,24 @@ Apple li chiede per lo stato di trader (Digital Services Act) e li mostra nella 
 
 - **Data Not Collected.**
 - **Tracking: No.**
-- Motivo: le registrazioni e i testi restano sul dispositivo o nel database privato iCloud dell'utente, a cui lo sviluppatore non ha accesso. Nessun SDK di terzi, nessuna analisi, nessun identificativo, nessun account, nessun server.
+- Motivo: le registrazioni e i testi restano sul dispositivo o nel database privato iCloud dell'utente, a cui lo sviluppatore non ha accesso. Nessun SDK di terzi, nessuna analisi, nessun account, nessun server. L'identificativo dell'account iCloud che la 1.1 usa per non cancellare registrazioni resta sul dispositivo: non è un dato raccolto.
 
 ## Categoria ed età
 
 - **Categoria: Libri**, non Kids (deciso il 22 dicembre 2026). Non c'è quindi nessuna fascia d'età da scegliere. Categoria secondaria facoltativa: Lifestyle.
 - **Valutazione età:** **13+** sulla scheda pubblicata (23 dicembre 2026). Le favole seguono i finali originali (morti, lupi, streghe, punizioni) e otto citano vino, tabacco o ubriachezza: secondo le note del repo iOS la risposta "infrequente" su alcol e tabacco porta a 13+. Dettagli in "Valutazione età", `docs/app-store-metadata.md` del repo iOS.
 - Nessuna pubblicità, nessuna analisi, nessun SDK di terzi, nessun dato raccolto dai bambini.
-- Il controllo parentale (la somma di due numeri a due cifre) resta anche fuori da Kids: sta davanti a link esterni (la privacy policy), pulsante "Scrivici", condivisione e Impostazioni. La 1.0 non ha acquisti.
+- Il controllo parentale (la somma di due numeri a due cifre) resta anche fuori da Kids: sta davanti a link esterni (la privacy policy), pulsante "Scrivici", condivisione e Impostazioni. La 1.1 non ha acquisti.
 - Immagini delle favole generate con l'IA prima di essere incluse nell'app; si nascondono in Info › Illustrazioni. La voce non è mai sintetica né creata con l'IA.
 
 ## Note per il reviewer (da incollare, in inglese)
 
 ```
 Favilla needs no login and has no account.
+
+New in 1.1: the app also runs on iPad (one window), iCloud sync between
+the user's own devices, and a new icon. No new permission. The microphone
+is asked for at the first recording, not at launch.
 
 How to record: open the Catalog tab, pick any tale, tap the microphone
 button and read aloud; tap Finish to save it to Stories. You can also write your own text
@@ -86,6 +90,15 @@ Il sito descrive come già presenti queste modifiche dell'app. Le prime tre sono
 | Info › Le storie: pulsante "Scrivici" dietro il controllo parentale | `Library/Sources/About/StoriesInfoScreen.swift`, `StoriesInfoViewState.swift`, `LegalLinks.swift` | privacy `children_p`, `rights_p`; supporto `faq_mistake_a`, `faq_sum_a`; note per il reviewer |
 | Favole con i finali originali, in tutte e 5 le lingue | `Models/Sources/StoredModels/Resources/catalog-seed.json` | home `app.catalog_b`; supporto `faq_endings_a` |
 
+Novità della 1.1 (branch `release/1.1.0` del repo iOS):
+
+| Comportamento | File nell'app | Dove lo cita il sito |
+|---|---|---|
+| App anche per iPad | `Favilla.xcodeproj` (`TARGETED_DEVICE_FAMILY = 1,2`) | home `hero.badge_label`; supporto `faq_download_a` |
+| Sincronizzazione iCloud, che nella 1.0 non partiva. **Da provare tra due dispositivi veri**: se non funziona, togliere da `faq_sync_a` la frase sulla 1.1 | `Favilla/FavillaApp.swift`, `Storage/` | home `how.s2_b`; supporto `faq_sync_a` |
+| Info › iCloud: stato della sincronizzazione | `Library/Sources/About/` | supporto `faq_sync_a` |
+| Identificativo dell'account iCloud e nomi dei file da conservare, solo sul dispositivo | `App/Sources/App/CloudAccount.swift` | privacy `data_r4a`–`data_r4c` |
+
 ## Prima di inviare
 
 1. `config.json` → `publisher_name` è compilato: controllare che coincida con il titolare in App Store Connect. La build mostra un segnaposto rosso se è vuoto, e rifiuta un `app_store_url` senza titolare ed email.
@@ -100,4 +113,5 @@ Il sito descrive come già presenti queste modifiche dell'app. Le prime tre sono
 La 1.0 è su App Store dal 23 dicembre 2026: https://apps.apple.com/it/app/favilla-favole-per-dormire/id6835366387
 
 - Il link sta in `config.json` → `app_store_url`. `build.py` lo adatta alla lingua della pagina, per il pulsante della home e per la prima risposta del supporto (`support_page.faq_download_*`).
+- La 1.1 non è ancora su App Store (28 dicembre 2026). Unire le pagine della 1.1 a `main` solo quando esce: il merge le pubblica subito. Se passa del tempo, aggiornare la data in testa alla privacy (`privacy_page.updated`).
 - A ogni nuova versione: rileggere la privacy contro la build e, se cambia qualcosa, aggiornarne la data in testa.
