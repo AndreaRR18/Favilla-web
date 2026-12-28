@@ -1,9 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#100B08"/>
-  <g fill="#C4923F">
-    <circle cx="32" cy="32" r="30" fill-opacity="0.08"/>
-    <circle cx="32" cy="32" r="20" fill-opacity="0.14"/>
-    <circle cx="32" cy="32" r="12.5" fill-opacity="0.24"/>
-    <circle cx="32" cy="32" r="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The app icon (iOS repo, design/app-icon/build.py) with rounded corners, drawn 12% larger for tab sizes. -->
+  <defs>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="230"/></clipPath>
+    <radialGradient id="ambient" gradientUnits="userSpaceOnUse" cx="512" cy="300" r="720"><stop offset="0.0000" stop-color="#A8712C" stop-opacity="0.6000"/><stop offset="0.0625" stop-color="#A8712C" stop-opacity="0.5896"/><stop offset="0.1250" stop-color="#A8712C" stop-opacity="0.5596"/><stop offset="0.1875" stop-color="#A8712C" stop-opacity="0.5128"/><stop offset="0.2500" stop-color="#A8712C" stop-opacity="0.4537"/><stop offset="0.3125" stop-color="#A8712C" stop-opacity="0.3875"/><stop offset="0.3750" stop-color="#A8712C" stop-opacity="0.3193"/><stop offset="0.4375" stop-color="#A8712C" stop-opacity="0.2538"/><stop offset="0.5000" stop-color="#A8712C" stop-opacity="0.1943"/><stop offset="0.5625" stop-color="#A8712C" stop-opacity="0.1431"/><stop offset="0.6250" stop-color="#A8712C" stop-opacity="0.1011"/><stop offset="0.6875" stop-color="#A8712C" stop-opacity="0.0682"/><stop offset="0.7500" stop-color="#A8712C" stop-opacity="0.0434"/><stop offset="0.8125" stop-color="#A8712C" stop-opacity="0.0257"/><stop offset="0.8750" stop-color="#A8712C" stop-opacity="0.0134"/><stop offset="0.9375" stop-color="#A8712C" stop-opacity="0.0052"/><stop offset="1.0000" stop-color="#A8712C" stop-opacity="0.0000"/></radialGradient>
+    <radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="512" cy="300" r="290"><stop offset="0.0000" stop-color="#E2AC58" stop-opacity="0.8000"/><stop offset="0.0625" stop-color="#E2AC58" stop-opacity="0.7836"/><stop offset="0.1250" stop-color="#E2AC58" stop-opacity="0.7362"/><stop offset="0.1875" stop-color="#E2AC58" stop-opacity="0.6635"/><stop offset="0.2500" stop-color="#E2AC58" stop-opacity="0.5736"/><stop offset="0.3125" stop-color="#E2AC58" stop-opacity="0.4756"/><stop offset="0.3750" stop-color="#E2AC58" stop-opacity="0.3781"/><stop offset="0.4375" stop-color="#E2AC58" stop-opacity="0.2881"/><stop offset="0.5000" stop-color="#E2AC58" stop-opacity="0.2102"/><stop offset="0.5625" stop-color="#E2AC58" stop-opacity="0.1467"/><stop offset="0.6250" stop-color="#E2AC58" stop-opacity="0.0978"/><stop offset="0.6875" stop-color="#E2AC58" stop-opacity="0.0619"/><stop offset="0.7500" stop-color="#E2AC58" stop-opacity="0.0370"/><stop offset="0.8125" stop-color="#E2AC58" stop-opacity="0.0204"/><stop offset="0.8750" stop-color="#E2AC58" stop-opacity="0.0100"/><stop offset="0.9375" stop-color="#E2AC58" stop-opacity="0.0036"/><stop offset="1.0000" stop-color="#E2AC58" stop-opacity="0.0000"/></radialGradient>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="512" cy="300" r="82"><stop offset="0" stop-color="#FFF7E6"/><stop offset="0.45" stop-color="#FBEBCB"/><stop offset="0.8" stop-color="#EFCB8C"/><stop offset="1" stop-color="#DDA850"/></radialGradient>
+    <radialGradient id="stem" gradientUnits="userSpaceOnUse" cx="512" cy="300" r="560"><stop offset="0" stop-color="#FFF5E0"/><stop offset="0.35" stop-color="#F8E3BB"/><stop offset="0.7" stop-color="#E3B871"/><stop offset="1" stop-color="#B98238"/></radialGradient>
+    <radialGradient id="wave" gradientUnits="userSpaceOnUse" cx="512" cy="300" r="620"><stop offset="0" stop-color="#F0C983"/><stop offset="0.28" stop-color="#D9A24E"/><stop offset="0.5" stop-color="#B07A34"/><stop offset="0.75" stop-color="#835827"/><stop offset="1" stop-color="#5A3A18"/></radialGradient>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="#130C08"/>
+  <g transform="translate(512 515) scale(1.12) translate(-512 -515)">
+  <circle cx="512" cy="300" r="720" fill="url(#ambient)"/>
+
+  <!-- the voice -->
+  <rect x="134" y="440" width="108" height="200" rx="54" fill="url(#wave)"/>
+  <rect x="296" y="322" width="108" height="430" rx="54" fill="url(#wave)"/>
+  <rect x="458" y="430" width="108" height="382" rx="54" fill="url(#stem)"/>
+  <rect x="620" y="392" width="108" height="324" rx="54" fill="url(#wave)"/>
+  <rect x="782" y="466" width="108" height="152" rx="54" fill="url(#wave)"/>
+
+  <!-- the light -->
+  <circle cx="512" cy="300" r="290" fill="url(#halo)"/>
+  <circle cx="512" cy="300" r="82" fill="url(#light)"/>
+  </g>
   </g>
 </svg>

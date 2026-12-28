@@ -288,15 +288,6 @@ def png_bytes(width, height, pixel):
             + chunk(b"IDAT", zlib.compress(bytes(rows), 6)) + chunk(b"IEND", b""))
 
 
-def _rounded_square(x, y, big, r):
-    if r <= 0:
-        return 0 <= x < big and 0 <= y < big
-    cx = min(max(x, r), big - r)
-    cy = min(max(y, r), big - r)
-    dx, dy = x - cx, y - cy
-    return dx * dx + dy * dy <= r * r
-
-
 # Favilla mark color
 FF_AMBER = (196, 146, 63)
 
@@ -323,95 +314,6 @@ def _mark_alpha(d, core_r):
         if d <= core_r * scale:
             transmittance *= (1.0 - weight)
     return 1.0 - transmittance
-
-
-def _icon_png(size, corner_radius, supersample):
-    """Warm dark rounded square with the Favilla mark at its centre."""
-    big = size * supersample
-    r_sq = corner_radius * supersample
-    bg_top, bg_bottom = (32, 23, 15), (9, 6, 4)
-    core_r = big * 0.11
-
-    def pixel(x, y):
-        if not _rounded_square(x, y, big, r_sq):
-            return (0, 0, 0, 0)
-        color = tuple(bg_top[i] + (bg_bottom[i] - bg_top[i]) * (y / big) for i in range(3))
-        alpha = _mark_alpha(math.hypot(x - big / 2, y - big / 2), core_r)
-        if alpha > 0.003:
-            color = _mixn(color, FF_AMBER, alpha)
-        return (min(255, int(color[0] + 0.5)), min(255, int(color[1] + 0.5)), min(255, int(color[2] + 0.5)), 255)
-
-    big_img = png_bytes(big, big, pixel)
-    return big_img if supersample == 1 else _shrink_png(big_img, supersample)
-
-
-def _shrink_png(data, factor):
-    width, height, pixels = _decode_rgba(data)
-    small_w, small_h = width // factor, height // factor
-    count = factor * factor
-    stride = width * 4
-
-    def pixel(x, y):
-        r = g = b = a = 0
-        for sy in range(y * factor, (y + 1) * factor):
-            base = sy * stride
-            for sx in range(x * factor, (x + 1) * factor):
-                i = base + sx * 4
-                pa = pixels[i + 3]
-                r += pixels[i] * pa
-                g += pixels[i + 1] * pa
-                b += pixels[i + 2] * pa
-                a += pa
-        if a == 0:
-            return (0, 0, 0, 0)
-        return (r // a, g // a, b // a, round(a / count))
-
-    return png_bytes(small_w, small_h, pixel)
-
-
-def _decode_rgba(data):
-    pos = 8
-    width = height = 0
-    idat = bytearray()
-    while pos < len(data):
-        length = struct.unpack(">I", data[pos:pos + 4])[0]
-        tag = data[pos + 4:pos + 8]
-        chunk_data = data[pos + 8:pos + 8 + length]
-        if tag == b"IHDR":
-            width, height = struct.unpack(">II", chunk_data[:8])
-        elif tag == b"IDAT":
-            idat += chunk_data
-        pos += length + 12
-    raw = zlib.decompress(bytes(idat))
-    stride = width * 4 + 1
-    pixels = bytearray(width * height * 4)
-    prev = bytearray(width * 4)
-    for y in range(height):
-        row_start = y * stride
-        ftype = raw[row_start]
-        row = bytearray(raw[row_start + 1:row_start + stride])
-        if ftype == 1:
-            for i in range(4, len(row)):
-                row[i] = (row[i] + row[i - 4]) & 255
-        elif ftype == 2:
-            for i in range(len(row)):
-                row[i] = (row[i] + prev[i]) & 255
-        elif ftype == 3:
-            for i in range(len(row)):
-                left = row[i - 4] if i >= 4 else 0
-                row[i] = (row[i] + ((left + prev[i]) >> 1)) & 255
-        elif ftype == 4:
-            for i in range(len(row)):
-                a = row[i - 4] if i >= 4 else 0
-                b = prev[i]
-                c = prev[i - 4] if i >= 4 else 0
-                p = a + b - c
-                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
-                pred = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
-                row[i] = (row[i] + pred) & 255
-        pixels[y * width * 4:(y + 1) * width * 4] = row
-        prev = row
-    return width, height, pixels
 
 
 def og_image_bytes():
@@ -575,10 +477,6 @@ def build(config, strings, out_dir):
 
     img_dir = os.path.join(assets_dest, "img")
     os.makedirs(img_dir, exist_ok=True)
-    with open(os.path.join(img_dir, "favicon.png"), "wb") as fh:
-        fh.write(_icon_png(64, 14, 4))
-    with open(os.path.join(img_dir, "apple-touch-icon.png"), "wb") as fh:
-        fh.write(_icon_png(180, 0, 2))
     with open(os.path.join(img_dir, "og-image.png"), "wb") as fh:
         fh.write(og_image_bytes())
 
