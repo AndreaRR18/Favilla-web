@@ -38,7 +38,7 @@ PAGES = {"index": "index.html", "privacy": "privacy.html", "support": "support.h
 
 # Root files copied verbatim into the published site. Keep the search-engine
 # verification files: they are not pages and must stay live.
-STATIC_FILES = ("google8a51750fc45bd733.html", "BingSiteAuth.xml")
+STATIC_FILES = ("google4589d8cf547b5b52.html", "BingSiteAuth.xml")
 
 # The wordmark as it appears in nav and footer: lowercase "favilla" with the
 # dot of the i in amber. The dotless i keeps the font's own dot out of the way.
