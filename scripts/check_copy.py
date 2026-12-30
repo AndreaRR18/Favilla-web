@@ -21,7 +21,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import LANGS, ROOT, load_i18n  # noqa: E402
+from build import LANGS, ROOT, STATIC_FILES, load_i18n  # noqa: E402
 
 # Case-insensitive substrings that must never appear in any language.
 FORBIDDEN = {
@@ -194,9 +194,10 @@ def built_pages(out):
     pages = {}
     for folder, _, files in os.walk(out):
         for name in files:
-            if name.endswith(".html"):
-                path = os.path.join(folder, name)
-                pages[os.path.relpath(path, out)] = path
+            path = os.path.join(folder, name)
+            rel = os.path.relpath(path, out)
+            if name.endswith(".html") and rel not in STATIC_FILES:
+                pages[rel] = path
     return pages
 
 

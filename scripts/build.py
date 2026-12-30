@@ -36,6 +36,10 @@ LANG_CODES = {"en": "EN", "it": "IT", "fr": "FR", "de": "DE", "es": "ES"}
 OG_LOCALES = {"en": "en_US", "it": "it_IT", "fr": "fr_FR", "de": "de_DE", "es": "es_ES"}
 PAGES = {"index": "index.html", "privacy": "privacy.html", "support": "support.html", "404": "404.html"}
 
+# Root files copied verbatim into the published site. In particular, keep the
+# Google Search Console verification file: it is not a page and must stay live.
+STATIC_FILES = ("google8a51750fc45bd733.html",)
+
 # The wordmark as it appears in nav and footer: lowercase "favilla" with the
 # dot of the i in amber. The dotless i keeps the font's own dot out of the way.
 WORDMARK = (
@@ -468,6 +472,8 @@ def build(config, strings, out_dir):
     assets_dest = os.path.join(out_dir, "assets")
     if os.path.isdir(assets_src):
         shutil.copytree(assets_src, assets_dest, dirs_exist_ok=True)
+    for name in STATIC_FILES:
+        shutil.copyfile(os.path.join(ROOT, name), os.path.join(out_dir, name))
     drawings = {f"icon_{name}": icon(name) for name in ICONS}
     drawings["icon_chev"] = icon("chevron", "chev")
     versions = {

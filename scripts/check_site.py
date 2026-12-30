@@ -20,7 +20,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import THEME_SCRIPT  # noqa: E402  (the one inline script allowed)
+from build import STATIC_FILES, THEME_SCRIPT  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -108,8 +108,9 @@ def main():
 
     for folder, _, files in os.walk(out):
         for name in files:
-            if name.endswith(".html"):
-                path = os.path.join(folder, name)
+            path = os.path.join(folder, name)
+            rel = os.path.relpath(path, out)
+            if name.endswith(".html") and rel not in STATIC_FILES:
                 with open(path, encoding="utf-8") as fh:
                     text = fh.read()
                 parser = Page()
