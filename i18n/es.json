@@ -2,8 +2,8 @@
   "meta": {
     "html_lang": "es",
     "site_name": "Favilla",
-    "title_index": "Favilla — cuentos para dormir con tu voz",
-    "desc_index": "Graba el cuento de esta noche con tu propia voz. Favilla lo guarda para las noches en que no puedes estar: la voz nunca es sintética ni creada con IA, y nada sale de tu familia.",
+    "title_index": "Favilla — cuentos para dormir con una voz de familia",
+    "desc_index": "Graba el cuento de esta noche con tu propia voz, o abre el que te ha mandato un familiar. Favilla lo guarda para las noches en que no puedes estar: la voz nunca es sintética ni creada con IA, y nada sale de tu familia.",
     "title_privacy": "Política de privacidad — Favilla",
     "desc_privacy": "Qué guarda Favilla, dónde y qué no hace. Sin servidores, cuentas, rastreo ni anuncios; las grabaciones se quedan en tu iCloud privado.",
     "title_support": "Ayuda — Favilla",
@@ -27,9 +27,9 @@
     "support": "Ayuda"
   },
   "hero": {
-    "h1a": "El cuento de esta noche, con tu voz.",
+    "h1a": "El cuento de esta noche, con una voz de familia.",
     "h1b": "Aunque no puedas estar.",
-    "lead": "Graba un cuento para dormir con tu propia voz, una sola vez. En las noches de trabajo tarde o de viaje, tu pequeño se duerme igual contigo: la voz nunca es sintética ni creada con IA.",
+    "lead": "Graba un cuento para dormir con tu propia voz, o abre el mensaje de voz en el que un familiar lo leyó para vosotros. En las noches de trabajo tarde o de viaje, tu pequeño se duerme igual con una voz de familia: nunca es sintética ni creada con IA.",
     "badge_label": "iPhone y iPad · Requiere iOS 26.5",
     "badge_cta": "Descárgala en el App Store",
     "badge_note": "Gratis · sin anuncios · sin rastreo",
@@ -39,11 +39,11 @@
   "how": {
     "title": "Cómo funciona",
     "s1_t": "Graba",
-    "s1_b": "Elige un cuento del catálogo o cuenta uno tuyo. Un toque, y ya estás leyendo suave mientras el teléfono escucha: sin ajustes, nada entre tú y el cuento.",
+    "s1_b": "Elige un cuento del catálogo, cuenta uno tuyo, o abre la voz que te ha mandato un familiar. Si te equivocas en una palabra, vuelve a ese punto y graba de nuevo desde ahí: hasta que guardes, puedes deshacerlo.",
     "s2_t": "Se queda tuyo",
-    "s2_b": "El cuento se guarda en tu dispositivo y, si lo usas, en tu iCloud privado. Aparece en tus otros dispositivos con la misma cuenta de Apple, y en ningún sitio más.",
+    "s2_b": "El cuento se guarda en tu dispositivo y, si lo usas, en tu iCloud privado. Si algo sale mal antes de guardar, Favilla te vuelve a ofrecer lo que grabaste. Aparece en tus otros dispositivos con la misma cuenta de Apple, y en ningún sitio más.",
     "s3_t": "Buenas noches",
-    "s3_b": "En la habitación oscura el cuento sigue solo. La pantalla queda tenue, no pide toques, y un temporizador puede apagar todo con calma."
+    "s3_b": "En la habitación oscura el cuento sigue solo. Puedes preparar una lista de dos o tres cuentos, que suenan uno tras otro incluso con el teléfono bloqueado. La pantalla queda tenue y no pide toques."
   },
   "catalog": {
     "title": "Catálogo",
@@ -53,7 +53,7 @@
   "app": {
     "title": "Dentro de la app",
     "stories_t": "Historias",
-    "stories_b": "Cada cuento que has contado, guardado como en una estantería tuya, con un reproductor hecho para la oscuridad, no para el escritorio.",
+    "stories_b": "Cada cuento que has contado o que te ha mandato un familiar, guardado como en una estantería tuya, con un reproductor hecho para la oscuridad, no para el escritorio.",
     "catalog_t": "Catálogo",
     "catalog_b": "46 cuentos clásicos listos para tu voz. Busca por título, filtra por país, marca los leídos o ya grabados. Los cuentos conservan sus finales originales: si tu hijo es sensible, léelos tú antes.",
     "about_t": "Información",
@@ -72,7 +72,7 @@
   },
   "indie": {
     "title": "Hecha por una sola persona.",
-    "body": "Favilla la hace un solo desarrollador, por la misma razón por la que tú la usarías. Sin equipo, sin financiación. Si le regala a tu pequeño una buena noche más con tu voz dentro, ya ha hecho su trabajo."
+    "body": "Favilla la hace un solo desarrollador, por la misma razón por la que tú la usarías. Sin equipo, sin financiación. Si le regala a tu pequeño una buena noche más con una voz de familia dentro, ya ha hecho su trabajo."
   },
   "footer": {
     "paper": "Favilla es un producto independiente y no está afiliado a Apple Inc.",
@@ -139,21 +139,21 @@
     "faq_account_q": "¿Hace falta una cuenta?",
     "faq_account_a": "No. La app funciona por completo en tu dispositivo, y las grabaciones llegan a tus otros dispositivos a través de tu iCloud. No hay cuenta que crear.",
     "faq_where_q": "¿Dónde quedan las grabaciones?",
-    "faq_where_a": "En tu dispositivo primero, y en tu iCloud privado cuando tienes sesión iniciada. Nunca llegan a un servidor de Favilla, porque no existen.",
+    "faq_where_a": "En tu dispositivo primero, y en tu iCloud privado cuando tienes sesión iniciada. Vale también para las voces que importas de los mensajes de un familiar. Nunca llegan a un servidor de Favilla, porque no existen.",
     "faq_mic_q": "El micrófono está denegado, o la app no graba",
     "faq_mic_a": "En Grabar, toca Abrir Ajustes: la app pide primero a un adulto que resuelva una suma y luego abre Ajustes › Favilla › Micrófono. Si una llamada u otra app está usando el micrófono, termínala y vuelve a intentarlo.",
     "faq_sum_q": "¿Por qué me pide una suma?",
-    "faq_sum_a": "Es un control para adultos, antes de todo lo que sale de la app: el enlace a la política de privacidad, el botón para escribirnos, compartir, los Ajustes. Nunca pide datos personales.",
+    "faq_sum_a": "Es un control para adultos, antes de todo lo que sale de la app: el enlace a la política de privacidad, el botón para escribirnos, compartir, «Enviar a un familiar», los Ajustes. Nunca pide datos personales.",
     "faq_locked_q": "¿Puedo grabar con la pantalla bloqueada?",
     "faq_locked_a": "Sí. La grabación sigue en segundo plano; iOS muestra el indicador del micrófono y una Live Activity con Pausa y Finalizar.",
     "faq_sync_q": "Mis cuentos no aparecen en otro dispositivo",
     "faq_sync_a": "Para sincronizar hace falta Favilla 1.1 o posterior en los dos dispositivos. Comprueba que usen la misma cuenta de Apple, que iCloud esté activado para Favilla (Ajustes › tu nombre › iCloud) y que ambos tengan conexión. La sincronización puede tardar unos minutos. En Información, la fila iCloud indica si está activada.",
     "faq_share_q": "¿Cómo comparto una grabación?",
-    "faq_share_a": "Desde el reproductor, toca Compartir. Tras el control para adultos, la hoja de compartir de iOS envía el archivo de audio adonde elijas.",
+    "faq_share_a": "Desde el reproductor, toca Compartir: tras el control para adultos, la hoja de compartir de iOS envía el archivo de audio adonde elijas. «Enviar a un familiar», en la página del cuento, comparte solo el texto — para que quien lee no necesite la app.",
     "faq_long_q": "Mi texto se corta",
     "faq_long_a": "Un título puede tener hasta 100 caracteres y el texto de un cuento hasta 20.000. El campo te avisa cuando llegas al límite.",
     "faq_ai_q": "¿Favilla usa inteligencia artificial?",
-    "faq_ai_a": "Nunca para la voz: el audio es solo lo que tú grabas. Las imágenes de los cuentos del catálogo se generan con IA, antes de entrar en la app. Para ocultarlas, abre Información › Ilustraciones y desactiva «Mostrar en los cuentos».",
+    "faq_ai_a": "Nunca para la voz: el audio es solo lo que tú grabas o lo que te manda un familiar, nunca sintético ni creado con IA. Las imágenes de los cuentos del catálogo se generan con IA, antes de entrar en la app. Para ocultarlas, abre Información › Ilustraciones y desactiva «Mostrar en los cuentos».",
     "faq_endings_q": "¿Son adecuados los cuentos para mi hijo?",
     "faq_endings_a": "Tú lo sabes mejor que nadie. Los cuentos siguen sus versiones originales, finales incluidos, así que en algunos hay lobos, brujas, muertes y castigos. Si tu hijo es sensible, lee antes el cuento, o escribe uno más dulce con el botón + del Catálogo.",
     "faq_mistake_q": "He encontrado un error, o algo inadecuado, en un cuento",
@@ -166,11 +166,30 @@
     "faq_delete_a": "Borra un cuento en la app (deslízalo en la Biblioteca) y desaparece del dispositivo y, vía iCloud, de tus otros dispositivos. Una copia de seguridad de iCloud anterior del dispositivo puede contenerlo todavía hasta que se sustituya. Desinstalar limpia lo local; iCloud se gestiona en Ajustes › tu nombre › iCloud › Gestionar almacenamiento.",
     "contact_t": "Escríbenos",
     "contact_email": "Correo",
-    "contact_hint": "Respondemos en unos días, normalmente después de dormir."
+    "contact_hint": "Respondemos en unos días, normalmente después de dormir.",
+    "faq_relative_q": "¿Cómo hago para que un abuelo lea un cuento?",
+    "faq_relative_a": "Abre el cuento y toca «Enviar a un familiar»: tras el control para adultos, el texto sale por WhatsApp o adonde prefieras. El abuelo lo lee en un mensaje de voz y te lo devuelve. Tú mantienes pulsado el mensaje, eliges Compartir y luego Favilla: el cuento entra en la biblioteca con su nombre. Si Favilla no aparece en el menú de compartir, guarda el archivo en Archivos, luego en Favilla toca «Importar una voz» y «Elegir un archivo de audio».",
+    "faq_import_q": "¿Qué archivos de audio puedo importar?",
+    "faq_import_a": "Mensajes de voz de WhatsApp, notas de voz y en general cualquier archivo de audio: m4a, mp3, wav, aiff y otros. Hay dos límites: 60 minutos de duración y 100 MB de tamaño. El archivo se copia y se convierte en el dispositivo, y la grabación entra en la biblioteca con el nombre de quien lee.",
+    "faq_fix_q": "¿Cómo corrijo un error en una grabación?",
+    "faq_fix_a": "Mientras grabas, pausa, retrocede cinco segundos y toca «Grabar desde aquí»: lo que habías dicho después de ese punto se sustituye. Con la grabación terminada, «Corregir una parte» te devuelve a la grabadora y «Recortar» oculta el principio y el final. Hasta que guardes, «Deshacer la corrección» vuelve atrás.",
+    "faq_unsaved_q": "¿Dónde encuentro una grabación sin guardar?",
+    "faq_unsaved_a": "La próxima vez que abras Favilla te la ofrece: toca «Continuar» para retomarla, o «Más tarde» para guardarla y que te lo pregunte la próxima vez. Si algo sale mal mientras grabas — por ejemplo se acaba el espacio — lo que has dicho se queda a salvo y la app te lo vuelve a ofrecer. Una grabación puede durar como máximo una hora.",
+    "faq_lineup_q": "¿Cómo escucho varios cuentos seguidos?",
+    "faq_lineup_a": "En la biblioteca, la primera fila es «La lista de esta noche»: elige dos o tres cuentos y toca «Empezar». Suenan uno tras otro, incluso con el teléfono bloqueado, y luego se detienen. En Información › «Cuando termina un cuento» puedes elegir que suene uno o dos más solos: al principio está apagado.",
+    "faq_widget_q": "¿Cómo añado un widget o uso Siri?",
+    "faq_widget_a": "Mantén pulsado en la pantalla de inicio o en la de bloqueo, toca «Editar» y añade un widget de Favilla: hay uno para grabar y otro para el cuento de esta noche. En el centro de control hay un botón «Record» que abre la grabadora lista. Con Siri puedes decir «Graba un cuento con Favilla», «Escucha un cuento con Favilla» o «Muéstrame un cuento en Favilla». Ninguno inicia una grabación solo."
   },
   "notfound": {
     "title": "Perdidos en el bosque",
     "lead": "Esta página se apartó del camino y todavía no ha encontrado el suyo.",
     "cta": "Sigue las migas de pan hacia casa"
+  },
+  "quick": {
+    "title": "Enseguida, sin buscar",
+    "widget_t": "Widgets",
+    "widget_b": "En la pantalla de inicio y en la de bloqueo: un toque abre la grabadora o el cuento de esta noche.",
+    "siri_t": "Siri y centro de control",
+    "siri_b": "Un comando de voz o un botón del centro de control abren la app en el punto justo. Ninguno inicia una grabación solo."
   }
 }

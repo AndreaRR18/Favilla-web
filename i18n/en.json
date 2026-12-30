@@ -2,8 +2,8 @@
   "meta": {
     "html_lang": "en",
     "site_name": "Favilla",
-    "title_index": "Favilla — bedtime stories in your voice",
-    "desc_index": "Record tonight's story in your own voice. Favilla keeps it for the nights you can't be there: the voice is never synthetic, never made with AI, and nothing leaves your family.",
+    "title_index": "Favilla — bedtime stories in a family voice",
+    "desc_index": "Record tonight's story in your own voice, or open the one a relative sent you. Favilla keeps it for the nights you can't be there: the voice is never synthetic, never made with AI, and nothing leaves your family.",
     "title_privacy": "Privacy Policy — Favilla",
     "desc_privacy": "What Favilla stores, where it lives, and what it doesn't do. No servers, accounts, tracking or ads; recordings stay in your private iCloud.",
     "title_support": "Support — Favilla",
@@ -27,9 +27,9 @@
     "support": "Support"
   },
   "hero": {
-    "h1a": "Tonight's story, in your voice.",
+    "h1a": "Tonight's story, in a family voice.",
     "h1b": "Even when you can't be there.",
-    "lead": "Record a bedtime story in your own voice, and keep it for the nights you can't be there. The voice is never synthetic and never made with AI: your child falls asleep to you, every night.",
+    "lead": "Record a bedtime story in your own voice, or open the voice message in which a relative read it for you. On the nights you come home late or travel, your child falls asleep to a family voice all the same: it is never synthetic and never made with AI.",
     "badge_label": "iPhone and iPad · Requires iOS 26.5",
     "badge_cta": "Download on the App Store",
     "badge_note": "Free · no ads · no tracking",
@@ -39,11 +39,11 @@
   "how": {
     "title": "How it works",
     "s1_t": "Record",
-    "s1_b": "Choose a tale from the catalog, or tell one of your own. One tap and you're reading softly while the phone listens — no setup, nothing between you and the story.",
+    "s1_b": "Choose a tale from the catalog, tell one of your own, or open the voice a relative sent you. If you slip on a word, go back to that point and record again from there: until you save, you can undo.",
     "s2_t": "It stays yours",
-    "s2_b": "The story is saved on your device, and in your private iCloud if you use it. It reaches your other devices on the same Apple Account, and nowhere else.",
+    "s2_b": "The story is saved on your device and, if you use it, in your private iCloud. If something goes wrong before you save, Favilla offers back what you recorded. It reaches your other devices on the same Apple Account, and nowhere else.",
     "s3_t": "Goodnight",
-    "s3_b": "In the dark room, the story plays by itself. The screen stays dim and nothing asks to be touched, and a sleep timer can let it all fade away."
+    "s3_b": "In the dark room the story plays by itself. You can line up two or three stories and they start one after another, even with the phone locked. The screen stays dim and nothing asks to be touched."
   },
   "catalog": {
     "title": "Catalog",
@@ -53,7 +53,7 @@
   "app": {
     "title": "Inside the app",
     "stories_t": "Stories",
-    "stories_b": "Every story you have told, kept like a shelf of your own, with a player made for the dark, not the desk.",
+    "stories_b": "Every story you have told or a relative sent you, kept like a shelf of your own, with a player made for the dark, not the desk.",
     "catalog_t": "Catalog",
     "catalog_b": "46 classic tales ready for your voice. Search by title, filter by country, mark the ones you have read or recorded. The tales keep their original endings: if your child is sensitive, read them yourself first.",
     "about_t": "About",
@@ -72,7 +72,7 @@
   },
   "indie": {
     "title": "Made by one person.",
-    "body": "Favilla is made by a single developer, for the same reason you would use it. No team, no funding, no committee. If it gives your child one more goodnight with your voice in it, it has done its job."
+    "body": "Favilla is made by a single developer, for the same reason you would use it. No team, no funding, no committee. If it gives your child one more goodnight with a family voice in it, it has done its job."
   },
   "footer": {
     "paper": "Favilla is an independent product and is not affiliated with Apple Inc.",
@@ -139,21 +139,21 @@
     "faq_account_q": "Does it need an account?",
     "faq_account_a": "No. The app runs entirely on your device, and your recordings reach your other devices through your own iCloud. There is no account to create.",
     "faq_where_q": "Where do the recordings live?",
-    "faq_where_a": "On your device first, and in your private iCloud when you're signed in. They never reach a Favilla server, because there are none.",
+    "faq_where_a": "On your device first, and in your private iCloud when you're signed in. The same goes for the voices you import from a relative's messages. They never reach a Favilla server, because there are none.",
     "faq_mic_q": "The microphone is denied, or the app doesn't record",
     "faq_mic_a": "In Record, tap Open Settings: the app first asks a grown-up to solve a sum, then opens Settings › Favilla › Microphone. If a call or another app is using the microphone, finish it and try again.",
     "faq_sum_q": "Why does it ask me for a sum?",
-    "faq_sum_a": "It's a check for grown-ups, asked before anything that leaves the app: the link to the privacy policy, the button to write to us, sharing, Settings. It never asks for personal data.",
+    "faq_sum_a": "It's a check for grown-ups, asked before anything that leaves the app: the link to the privacy policy, the button to write to us, sharing, “Send to a relative”, Settings. It never asks for personal data.",
     "faq_locked_q": "Can I keep recording with the screen locked?",
     "faq_locked_a": "Yes. Recording continues in the background; iOS shows the microphone indicator and a Live Activity with Pause and Finish.",
     "faq_sync_q": "My stories don't appear on another device",
     "faq_sync_a": "Syncing needs Favilla 1.1 or later on both devices. Check that they use the same Apple Account, that iCloud is on for Favilla (Settings › your name › iCloud) and that both are online. Syncing can take a few minutes. The iCloud row in About tells you whether it is on.",
     "faq_share_q": "How do I share a recording?",
-    "faq_share_a": "From the player, tap Share. After the grown-up check, the iOS share sheet sends the audio file wherever you choose.",
+    "faq_share_a": "From the player, tap Share: after the grown-up check, the iOS share sheet sends the audio file wherever you choose. “Send to a relative”, on a tale's page, shares only the text — so that who reads doesn't need the app.",
     "faq_long_q": "My text gets cut off",
     "faq_long_a": "A title can be up to 100 characters and a story text up to 20,000. The field tells you when you reach the limit.",
     "faq_ai_q": "Does Favilla use AI?",
-    "faq_ai_a": "Never for the voice: the audio is only what you record. The pictures in the catalog tales are generated with AI, before they go into the app. To hide them, open About › Illustrations and turn off “Show in stories”.",
+    "faq_ai_a": "Never for the voice: the audio is only what you record or what a relative sends you, never synthetic and never made with AI. The pictures in the catalog tales are generated with AI, before they go into the app. To hide them, open About › Illustrations and turn off “Show in stories”.",
     "faq_endings_q": "Are the tales right for my child?",
     "faq_endings_a": "You know best. The tales follow their original versions, endings included, so some have wolves, witches, deaths and punishments. If your child is sensitive, read the tale yourself first, or write a gentler one of your own with the + button in Catalog.",
     "faq_mistake_q": "I found a mistake, or something unsuitable, in a tale",
@@ -166,11 +166,30 @@
     "faq_delete_a": "Delete a story in the app (swipe it away in the Library) and it disappears from the device and, through iCloud, from your other devices. An older iCloud Backup of the device may still hold it until that backup is replaced. Uninstalling clears the local side; iCloud lives in Settings › your name › iCloud › Manage Storage.",
     "contact_t": "Write to us",
     "contact_email": "Email",
-    "contact_hint": "We answer within a few days, usually after bedtime."
+    "contact_hint": "We answer within a few days, usually after bedtime.",
+    "faq_relative_q": "How do I have a grandparent read a story?",
+    "faq_relative_a": "Open the tale and tap “Send to a relative”: after the grown-up check, the text goes out by WhatsApp or wherever you prefer. The grandparent reads it in a voice message and sends it back. You press and hold the message, choose Share and then Favilla: the story joins the library with their name. If Favilla doesn't appear in the share menu, save the file to Files, then in Favilla tap “Import a voice” and “Choose an audio file”.",
+    "faq_import_q": "Which audio files can I import?",
+    "faq_import_a": "WhatsApp voice messages, Voice Memos and in general any audio file: m4a, mp3, wav, aiff and others. There are two limits: 60 minutes of duration and 100 MB of size. The file is copied and converted on the device, and the recording joins the library with the name of who's reading.",
+    "faq_fix_q": "How do I fix a mistake in a recording?",
+    "faq_fix_a": "While you record, pause, go back five seconds and tap “Record from here”: what you said after that point is replaced. Once the recording is finished, “Fix a part” takes you back to the recorder and “Trim” hides the start and the end. Until you save, “Undo correction” goes back.",
+    "faq_unsaved_q": "Where do I find an unsaved recording?",
+    "faq_unsaved_a": "The next time you open Favilla it offers it back: tap “Continue” to pick it up, or “Later” to keep it and be asked again next time. If something goes wrong while you record — the space runs out, for example — what you said stays safe and the app offers it back. A recording can last up to one hour.",
+    "faq_lineup_q": "How do I play several stories one after another?",
+    "faq_lineup_a": "In the library, the first row is “Tonight's line-up”: choose two or three stories and tap “Start”. They play one after another, even with the phone locked, then they stop. In About › “When a story ends” you can choose to have one or two more start on their own: at the beginning it's off.",
+    "faq_widget_q": "How do I add a widget or use Siri?",
+    "faq_widget_a": "Press and hold on the Home Screen or the Lock Screen, tap “Edit” and add a Favilla widget: there is one for recording and one for tonight's story. In Control Center there is a “Record” button that opens the recorder ready to go. With Siri you can say “Record a story with Favilla”, “Play a story with Favilla” or “Show me a tale in Favilla”. None of these starts a recording by itself."
   },
   "notfound": {
     "title": "Lost in the woods",
     "lead": "This page wandered off the path and hasn't found its way back yet.",
     "cta": "Follow the breadcrumbs home"
+  },
+  "quick": {
+    "title": "Right away, without searching",
+    "widget_t": "Widgets",
+    "widget_b": "On the Home Screen and the Lock Screen: one tap opens the recorder or tonight's story.",
+    "siri_t": "Siri and Control Center",
+    "siri_b": "A voice command or a Control Center button opens the app at the right screen. None of them starts a recording by itself."
   }
 }
