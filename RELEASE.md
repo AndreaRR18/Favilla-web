@@ -84,12 +84,12 @@ Il sito descrive come già presenti queste modifiche dell'app. Devono essere tut
 
 | Comportamento | File nell'app | Dove lo cita il sito |
 |---|---|---|
-| Voci di famiglia: apertura di file audio (messaggi WhatsApp, Memo Vocali), limiti 60 min / 100 MB, conversione sul dispositivo | `App/Sources/App/Injection/AppTabView/AudioImporter.live.swift`, `App/Sources/App/AppTabViewStore+VoiceImport.swift`, `Favilla/Info.plist` (CFBundleDocumentTypes) | home `hero.lead`, `how.s1_b`, `app.stories_b`; supporto `faq_relative_a`, `faq_import_a`, `faq_where_a`, `faq_ai_a` |
-| "Manda a un parente": condivide solo il testo, dietro controllo parentale | `Library/Sources/StoryCatalog/TextShare.swift` | home `how.s1_b`; supporto `faq_relative_a`, `faq_share_a`, `faq_sum_a`; note per il reviewer |
+| Voci di famiglia: apertura di file audio (messaggi WhatsApp, Memo Vocali), limiti 60 min / 100 MB, conversione sul dispositivo | `App/Sources/App/Injection/AppTabView/AudioImporter.live.swift`, `App/Sources/App/AppTabViewStore+VoiceImport.swift`, `Favilla/Info.plist` (CFBundleDocumentTypes) | home `hero.lead`, `how.s1_b`, `app.stories_b`; supporto `faq_relative_a`, `faq_import_a`, `faq_where_a`, `faq_ai_a`; privacy `data_r5*`, `voice_p` |
+| "Manda a un parente": condivide solo il testo, dietro controllo parentale | `Library/Sources/StoryCatalog/TextShare.swift` | home `how.s1_b`; supporto `faq_relative_a`, `faq_share_a`, `faq_sum_a`; note per il reviewer; privacy `sharing_p`, `children_p` |
 | Correggere una registrazione: "Registra da qui", "Correggi un punto", "Taglia", annullamento finché non si salva | `App/Sources/App/AppTabViewStore+Trimming.swift`, `App/Sources/App/Recording/TrimPanel.swift` | home `how.s1_b`; supporto `faq_fix_a` |
-| Registrazione non salvata: recupero al lancio, massimo un'ora | `App/Sources/App/AppTabViewStore+UnsavedTake.swift`, `Record/Sources/Record/AudioRecorder/AudioRecorder.swift` (`maximumDuration = 60*60 - 1`) | home `how.s2_b`; supporto `faq_unsaved_a` |
-| Scaletta della sera: 2-3 storie in fila, anche a telefono bloccato; in Info "Quando una storia finisce" (spento all'inizio) | `Library/Sources/StoriesList/LineUpScreen.swift`, `Library/Sources/Playback/PlaybackQueue.swift`, `Library/Sources/Playback/AutoplayPreference.swift` | home `how.s3_b`; supporto `faq_lineup_a` |
-| Widget (Home e Lock Screen), pulsante nel Centro di Controllo, 3 comandi Siri; nessuno registra da solo | `FavillaWidgets/` (`RecordWidget.swift`, `TonightWidget.swift`, `ToReadWidget.swift`, `RecordControl.swift`), `Favilla/FavillaShortcuts.swift` | home sezione `quick.*`; supporto `faq_widget_a`; note per il reviewer |
+| Registrazione non salvata: recupero al lancio, massimo un'ora | `App/Sources/App/AppTabViewStore+UnsavedTake.swift`, `Record/Sources/Record/AudioRecorder/AudioRecorder.swift` (`maximumDuration = 60*60 - 1`) | home `how.s2_b`; supporto `faq_unsaved_a`; privacy `data_r6*`, `backup_p` |
+| Scaletta della sera: 2-3 storie in fila, anche a telefono bloccato; in Info "Quando una storia finisce" (spento all'inizio) | `Library/Sources/StoriesList/LineUpScreen.swift`, `Library/Sources/Playback/PlaybackQueue.swift`, `Library/Sources/Playback/AutoplayPreference.swift` | home `how.s3_b`; supporto `faq_lineup_a`; privacy `data_r3a` |
+| Widget (Home e Lock Screen), pulsante nel Centro di Controllo, 3 comandi Siri; nessuno registra da solo | `FavillaWidgets/` (`RecordWidget.swift`, `TonightWidget.swift`, `ToReadWidget.swift`, `RecordControl.swift`), `Favilla/FavillaShortcuts.swift` | home sezione `quick.*`; supporto `faq_widget_a`; note per il reviewer; privacy `data_r7*`, `widgets_p` |
 
 ### Già verificate nelle versioni precedenti
 
@@ -109,7 +109,7 @@ Il sito descrive come già presenti queste modifiche dell'app. Devono essere tut
 1. `config.json` → `publisher_name` è compilato: controllare che coincida con il titolare in App Store Connect. La build mostra un segnaposto rosso se è vuoto, e rifiuta un `app_store_url` senza titolare ed email.
 2. In App Store Connect: titolare, copyright, e indirizzo e telefono per lo stato di trader (solo lì, non in questo repo).
 3. Far rileggere a un madrelingua i testi FR, DE ed ES di privacy e supporto.
-4. Rileggere la privacy contro la build che si invia: se cambia un comportamento (acquisti, suoni per dormire, analisi), cambiano insieme la pagina, la data in testa e l'etichetta App Privacy. **Attenzione:** la privacy della 1.2.0 deve menzionare l'importazione di file audio dai messaggi dei parenti — `check_copy.py` attualmente blocca la parola "import" nelle chiavi `privacy_page.*` (regola pensi per la 1.0): va aggiornata insieme alla pagina privacy.
+4. Rileggere la privacy contro la build che si invia: se cambia un comportamento (acquisti, suoni per dormire, analisi), cambiano insieme la pagina, la data in testa e l'etichetta App Privacy.
 5. L'app non è in Kids, ma riguarda dei bambini. Conviene una rilettura finale di un legale: queste pagine non sono un parere legale.
 6. `python3 scripts/build.py --out _site && python3 scripts/check_site.py _site && python3 scripts/check_copy.py _site`, poi push su `main`.
 
