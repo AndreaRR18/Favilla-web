@@ -36,9 +36,9 @@ LANG_CODES = {"en": "EN", "it": "IT", "fr": "FR", "de": "DE", "es": "ES"}
 OG_LOCALES = {"en": "en_US", "it": "it_IT", "fr": "fr_FR", "de": "de_DE", "es": "es_ES"}
 PAGES = {"index": "index.html", "privacy": "privacy.html", "support": "support.html", "404": "404.html"}
 
-# Root files copied verbatim into the published site. In particular, keep the
-# Google Search Console verification file: it is not a page and must stay live.
-STATIC_FILES = ("google8a51750fc45bd733.html",)
+# Root files copied verbatim into the published site. Keep the search-engine
+# verification files: they are not pages and must stay live.
+STATIC_FILES = ("google8a51750fc45bd733.html", "BingSiteAuth.xml")
 
 # The wordmark as it appears in nav and footer: lowercase "favilla" with the
 # dot of the i in amber. The dotless i keeps the font's own dot out of the way.
