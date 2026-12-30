@@ -8,6 +8,8 @@
     "desc_privacy": "What Favilla stores, where it lives, and what it doesn't do. No servers, accounts, tracking or ads; recordings stay in your private iCloud.",
     "title_support": "Support — Favilla",
     "desc_support": "Answers to the questions families ask most about Favilla, and a quiet way to write to us.",
+    "title_about": "About Favilla — the app and the person behind it",
+    "desc_about": "Who makes Favilla, what the app does, its price and platforms, and how it handles recordings, privacy and AI.",
     "title_404": "Page not found — Favilla"
   },
   "brand": {
@@ -78,7 +80,8 @@
     "paper": "Favilla is an independent product and is not affiliated with Apple Inc.",
     "trademark": "iCloud is a trademark of Apple Inc.",
     "privacy_link": "Privacy policy",
-    "support_link": "Support"
+    "support_link": "Support",
+    "about_link": "About"
   },
   "privacy_page": {
     "title": "Privacy policy",
@@ -179,6 +182,15 @@
     "faq_lineup_a": "In the library, the first row is “Tonight's line-up”: choose two or three stories and tap “Start”. They play one after another, even with the phone locked, then they stop. In About › “When a story ends” you can choose to have one or two more start on their own: at the beginning it's off.",
     "faq_widget_q": "How do I add a widget or use Siri?",
     "faq_widget_a": "Press and hold on the Home Screen or the Lock Screen, tap “Edit” and add a Favilla widget: there is one for recording and one for tonight's story. In Control Center there is a “Record” button that opens the recorder ready to go. With Siri you can say “Record a story with Favilla”, “Play a story with Favilla” or “Show me a tale in Favilla”. None of these starts a recording by itself."
+  },
+  "about_page": {
+    "title": "About Favilla",
+    "intro": "Favilla is an independent app made by one person for families who want a bedtime story in a familiar voice, even when they cannot be there.",
+    "facts_title": "The facts",
+    "platforms_label": "Devices",
+    "price_label": "Price",
+    "languages_label": "Languages",
+    "languages_value": "English, Italian, French, German and Spanish."
   },
   "notfound": {
     "title": "Lost in the woods",

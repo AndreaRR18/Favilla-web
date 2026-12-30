@@ -34,7 +34,7 @@ LANGS = ["en", "it", "fr", "de", "es"]
 LANG_NAMES = {"en": "English", "it": "Italiano", "fr": "Français", "de": "Deutsch", "es": "Español"}
 LANG_CODES = {"en": "EN", "it": "IT", "fr": "FR", "de": "DE", "es": "ES"}
 OG_LOCALES = {"en": "en_US", "it": "it_IT", "fr": "fr_FR", "de": "de_DE", "es": "es_ES"}
-PAGES = {"index": "index.html", "privacy": "privacy.html", "support": "support.html", "404": "404.html"}
+PAGES = {"index": "index.html", "about": "about.html", "privacy": "privacy.html", "support": "support.html", "404": "404.html"}
 
 # Root files copied verbatim into the published site. Keep verification files
 # and llms.txt: they are not pages and must stay live.
@@ -561,10 +561,12 @@ def build(config, strings, out_dir):
             ctx.update(versions)
 
             # meta
-            title_key = {"index": "meta.title_index", "privacy": "meta.title_privacy",
-                         "support": "meta.title_support", "404": "meta.title_404"}[page]
-            desc_key = {"index": "meta.desc_index", "privacy": "meta.desc_privacy",
-                        "support": "meta.desc_support", "404": "meta.desc_index"}[page]
+            title_key = {"index": "meta.title_index", "about": "meta.title_about",
+                         "privacy": "meta.title_privacy", "support": "meta.title_support",
+                         "404": "meta.title_404"}[page]
+            desc_key = {"index": "meta.desc_index", "about": "meta.desc_about",
+                        "privacy": "meta.desc_privacy", "support": "meta.desc_support",
+                        "404": "meta.desc_index"}[page]
             page_url = page_set_url(base_url, page, lang)
             hreflang = []
             for alt in LANGS:
@@ -601,7 +603,9 @@ def build(config, strings, out_dir):
             ctx["lang_menu"] = lang_menu_html(i18n, lang, href_for)
             ctx["theme_toggle"] = theme_toggle_html(i18n)
             ctx["back_link"] = "" if page == "index" else back_link_html(i18n, "index.html")
-            ctx["tab_bar"] = tab_bar_html(i18n, page if page != "404" else "",
+            # About is reached from home, so keep the home tab selected.
+            current_tab = "index" if page == "about" else (page if page != "404" else "")
+            ctx["tab_bar"] = tab_bar_html(i18n, current_tab,
                                           "index.html", "privacy.html", "support.html")
 
             # footer
@@ -609,6 +613,7 @@ def build(config, strings, out_dir):
                 f'<a lang="{other}" hreflang="{other}" href="{page_set_url(base_url, page if page != "404" else "index", other)}" '
                 f'title="{esc(LANG_NAMES[other])}"' + (' aria-current="true"' if other == lang else "") + f'>{LANG_CODES[other]}</a>'
                 for other in LANGS)
+            ctx["footer_about"] = "about.html"
             ctx["footer_privacy"] = "privacy.html"
             ctx["footer_support"] = "support.html"
             ctx["footer_email"] = email_html
@@ -628,6 +633,7 @@ def build(config, strings, out_dir):
                 ctx["back_link"] = back_link_html(i18n, path_prefix)
                 ctx["tab_bar"] = tab_bar_html(i18n, "", path_prefix, path_prefix + "privacy.html",
                                               path_prefix + "support.html")
+                ctx["footer_about"] = path_prefix + "about.html"
                 ctx["footer_privacy"] = path_prefix + "privacy.html"
                 ctx["footer_support"] = path_prefix + "support.html"
 
@@ -674,7 +680,7 @@ def build(config, strings, out_dir):
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         fh.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                  'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
-        for page in ("index", "privacy", "support"):
+        for page in ("index", "about", "privacy", "support"):
             fh.write(f"  <url>\n    <loc>{page_set_url(base_url, page, 'en')}</loc>\n")
             for alt in LANGS:
                 fh.write(f'    <xhtml:link rel="alternate" hreflang="{alt}" href="{page_set_url(base_url, page, alt)}"/>\n')

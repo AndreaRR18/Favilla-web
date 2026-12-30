@@ -8,6 +8,8 @@
     "desc_privacy": "Ce que Favilla conserve, où, et ce qu'elle ne fait pas. Ni serveurs, ni comptes, ni pistage, ni pub ; les enregistrements restent dans votre iCloud privé.",
     "title_support": "Assistance — Favilla",
     "desc_support": "Les réponses aux questions que les familles posent le plus souvent, et un moyen tranquille de nous écrire.",
+    "title_about": "À propos de Favilla — l'app et son créateur",
+    "desc_about": "Qui crée Favilla, ce que fait l'app, son prix et ses appareils, et comment elle traite les enregistrements, la confidentialité et l'IA.",
     "title_404": "Page introuvable — Favilla"
   },
   "brand": {
@@ -78,7 +80,8 @@
     "paper": "Favilla est un produit indépendant, sans lien avec Apple Inc.",
     "trademark": "iCloud est une marque d'Apple Inc.",
     "privacy_link": "Politique de confidentialité",
-    "support_link": "Assistance"
+    "support_link": "Assistance",
+    "about_link": "À propos"
   },
   "privacy_page": {
     "title": "Politique de confidentialité",
@@ -179,6 +182,15 @@
     "faq_lineup_a": "Dans la bibliothèque, la première ligne est « Le programme du soir » : choisissez deux ou trois histoires et touchez « Lancer ». Elles s'enchaînent, même quand le téléphone est verrouillé, puis s'arrêtent. Dans À propos › « Quand une histoire se termine », vous pouvez choisir qu'une autre ou deux de plus démarre seule : au début c'est éteint.",
     "faq_widget_q": "Comment ajouter un widget ou utiliser Siri ?",
     "faq_widget_a": "Maintenez le doigt sur l'écran d'accueil ou l'écran verrouillé, touchez « Modifier » et ajoutez un widget Favilla : il y en a un pour enregistrer et un pour l'histoire de ce soir. Dans le centre de contrôle, il y a un bouton « Record » qui ouvre l'enregistreur prêt à démarrer. Avec Siri vous pouvez dire « Enregistrer une histoire avec Favilla », « Écouter une histoire avec Favilla » ou « Montre-moi un conte dans Favilla ». Aucun ne lance un enregistrement tout seul."
+  },
+  "about_page": {
+    "title": "À propos de Favilla",
+    "intro": "Favilla est une app indépendante créée par une seule personne pour les familles qui veulent une histoire du soir dans une voix familière, même quand elles ne peuvent pas être là.",
+    "facts_title": "Les faits",
+    "platforms_label": "Appareils",
+    "price_label": "Prix",
+    "languages_label": "Langues",
+    "languages_value": "Français, anglais, italien, allemand et espagnol."
   },
   "notfound": {
     "title": "Perdus dans la forêt",

@@ -283,6 +283,22 @@ def check_home(rel, root, errors):
         errors.append(f"{rel}: the old mascot or hero wave is back")
 
 
+def check_about(rel, root, errors):
+    """About: factual sections and links to privacy and support."""
+    for ident in ("facts", "what", "privacy-ai", "contact"):
+        if not root.by_id(ident):
+            errors.append(f"{rel}: About section #{ident} is missing")
+    facts = root.by_id("facts")
+    if facts and len(facts.all(cls="row")) != 4:
+        errors.append(f"{rel}: #facts needs four rows, found {len(facts.all(cls='row'))}")
+    privacy = root.by_id("privacy-ai")
+    if privacy and not any(a.attrs.get("href") == "privacy.html" for a in privacy.all("a")):
+        errors.append(f"{rel}: #privacy-ai needs a link to privacy.html")
+    contact = root.by_id("contact")
+    if contact and not any(a.attrs.get("href") == "support.html" for a in contact.all("a")):
+        errors.append(f"{rel}: #contact needs a link to support.html")
+
+
 def check_privacy(rel, root, errors):
     """The privacy page: an index of its sections, and only name and email."""
     for ident in PRIVACY_SECTIONS:
@@ -402,6 +418,8 @@ def check_pages(out, config):
         check_no_phone(rel, root, errors)
         if os.path.basename(rel) == "index.html":
             check_home(rel, root, errors)
+        if os.path.basename(rel) == "about.html":
+            check_about(rel, root, errors)
         if os.path.basename(rel) == "privacy.html":
             check_privacy(rel, root, errors)
         if os.path.basename(rel) == "support.html":

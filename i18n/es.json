@@ -8,6 +8,8 @@
     "desc_privacy": "Qué guarda Favilla, dónde y qué no hace. Sin servidores, cuentas, rastreo ni anuncios; las grabaciones se quedan en tu iCloud privado.",
     "title_support": "Ayuda — Favilla",
     "desc_support": "Las respuestas a las preguntas que más hacen las familias, y una forma tranquila de escribirnos.",
+    "title_about": "Información sobre Favilla — la app y su creador",
+    "desc_about": "Quién crea Favilla, qué hace la app, su precio y dispositivos, y cómo trata las grabaciones, la privacidad y la IA.",
     "title_404": "Página no encontrada — Favilla"
   },
   "brand": {
@@ -78,7 +80,8 @@
     "paper": "Favilla es un producto independiente y no está afiliado a Apple Inc.",
     "trademark": "iCloud es una marca de Apple Inc.",
     "privacy_link": "Política de privacidad",
-    "support_link": "Ayuda"
+    "support_link": "Ayuda",
+    "about_link": "Información"
   },
   "privacy_page": {
     "title": "Política de privacidad",
@@ -179,6 +182,15 @@
     "faq_lineup_a": "En la biblioteca, la primera fila es «La lista de esta noche»: elige dos o tres cuentos y toca «Empezar». Suenan uno tras otro, incluso con el teléfono bloqueado, y luego se detienen. En Información › «Cuando termina un cuento» puedes elegir que suene uno o dos más solos: al principio está apagado.",
     "faq_widget_q": "¿Cómo añado un widget o uso Siri?",
     "faq_widget_a": "Mantén pulsado en la pantalla de inicio o en la de bloqueo, toca «Editar» y añade un widget de Favilla: hay uno para grabar y otro para el cuento de esta noche. En el centro de control hay un botón «Record» que abre la grabadora lista. Con Siri puedes decir «Graba un cuento con Favilla», «Escucha un cuento con Favilla» o «Muéstrame un cuento en Favilla». Ninguno inicia una grabación solo."
+  },
+  "about_page": {
+    "title": "Información sobre Favilla",
+    "intro": "Favilla es una app independiente creada por una sola persona para las familias que quieren un cuento para dormir con una voz familiar, incluso cuando no pueden estar allí.",
+    "facts_title": "Los hechos",
+    "platforms_label": "Dispositivos",
+    "price_label": "Precio",
+    "languages_label": "Idiomas",
+    "languages_value": "Español, inglés, italiano, francés y alemán."
   },
   "notfound": {
     "title": "Perdidos en el bosque",

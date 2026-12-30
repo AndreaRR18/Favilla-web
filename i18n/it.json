@@ -8,6 +8,8 @@
     "desc_privacy": "Cosa conserva Favilla, dove sta e cosa non fa. Nessun server, account, tracciamento o pubblicità; le registrazioni restano nel tuo iCloud privato.",
     "title_support": "Supporto — Favilla",
     "desc_support": "Le risposte alle domande che le famiglie ci fanno più spesso su Favilla, e un modo tranquillo per scriverci.",
+    "title_about": "Informazioni su Favilla — l'app e chi la crea",
+    "desc_about": "Chi crea Favilla, cosa fa l'app, prezzo e dispositivi, e come gestisce registrazioni, privacy e IA.",
     "title_404": "Pagina non trovata — Favilla"
   },
   "brand": {
@@ -78,7 +80,8 @@
     "paper": "Favilla è un prodotto indipendente e non è affiliato ad Apple Inc.",
     "trademark": "iCloud è un marchio di Apple Inc.",
     "privacy_link": "Informativa sulla privacy",
-    "support_link": "Supporto"
+    "support_link": "Supporto",
+    "about_link": "Informazioni"
   },
   "privacy_page": {
     "title": "Informativa sulla privacy",
@@ -179,6 +182,15 @@
     "faq_lineup_a": "Nella libreria, la prima riga è «Scaletta della sera»: scegli due o tre storie e tocca «Avvia». Partono una dopo l'altra, anche a telefono bloccato, poi si fermano. In Info › «Quando una storia finisce» puoi scegliere che ne parta un'altra o due in più da sole: all'inizio è spento.",
     "faq_widget_q": "Come aggiungo un widget o uso Siri?",
     "faq_widget_a": "Tieni premuto sulla schermata Home o su quella di blocco, tocca «Modifica» e aggiungi un widget Favilla: ce n'è uno per registrare e uno per la storia di stasera. Nel Centro di Controllo c'è il pulsante «Record», che apre il registratore pronto. Con Siri puoi dire «Registra una storia con Favilla», «Ascolta una storia con Favilla» o «Mostrami una favola in Favilla». Nessuno di questi avvia una registrazione da solo."
+  },
+  "about_page": {
+    "title": "Informazioni su Favilla",
+    "intro": "Favilla è un'app indipendente creata da una sola persona per le famiglie che vogliono una storia della buonanotte con una voce familiare, anche quando non possono esserci.",
+    "facts_title": "I fatti",
+    "platforms_label": "Dispositivi",
+    "price_label": "Prezzo",
+    "languages_label": "Lingue",
+    "languages_value": "Italiano, inglese, francese, tedesco e spagnolo."
   },
   "notfound": {
     "title": "Persi nel bosco",

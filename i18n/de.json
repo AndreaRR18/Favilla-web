@@ -8,6 +8,8 @@
     "desc_privacy": "Was Favilla speichert, wo, und was sie nicht tut. Keine Server, Konten, Tracking oder Werbung; Aufnahmen bleiben in deiner privaten iCloud.",
     "title_support": "Hilfe — Favilla",
     "desc_support": "Antworten auf die Fragen, die Familien am häufigsten stellen, und ein ruhiger Weg, uns zu schreiben.",
+    "title_about": "Über Favilla — die App und ihr Entwickler",
+    "desc_about": "Wer Favilla entwickelt, was die App leistet, Preis und Geräte sowie der Umgang mit Aufnahmen, Datenschutz und KI.",
     "title_404": "Seite nicht gefunden — Favilla"
   },
   "brand": {
@@ -78,7 +80,8 @@
     "paper": "Favilla ist ein unabhängiges Produkt und steht in keiner Verbindung zu Apple Inc.",
     "trademark": "iCloud ist eine Marke von Apple Inc.",
     "privacy_link": "Datenschutzerklärung",
-    "support_link": "Hilfe"
+    "support_link": "Hilfe",
+    "about_link": "Info"
   },
   "privacy_page": {
     "title": "Datenschutzerklärung",
@@ -179,6 +182,15 @@
     "faq_lineup_a": "In der Bibliothek ist die erste Zeile „Programm für heute Abend“: Wähle zwei oder drei Geschichten und tippe auf „Starten“. Sie laufen nacheinander, auch bei gesperrtem Telefon, dann ist Ruhe. Unter Info › „Wenn eine Geschichte endet“ kannst du wählen, dass von allein eine oder zwei mehr starten: Am Anfang ist es aus.",
     "faq_widget_q": "Wie füge ich ein Widget hinzu oder nutze Siri?",
     "faq_widget_a": "Halte den Finger auf dem Home-Bildschirm oder Sperrbildschirm gedrückt, tippe auf „Bearbeiten“ und füge ein Favilla-Widget hinzu: Es gibt eins zum Aufnehmen und eins für die Geschichte von heute Abend. Im Kontrollzentrum gibt es eine Taste „Record“, die den Rekorder startklar öffnet. Mit Siri kannst du sagen: „Nimm eine Geschichte mit Favilla auf“, „Spiele eine Geschichte mit Favilla“ oder „Zeig mir ein Märchen in Favilla“. Keines davon startet eine Aufnahme von allein."
+  },
+  "about_page": {
+    "title": "Über Favilla",
+    "intro": "Favilla ist eine unabhängige App eines einzelnen Entwicklers für Familien, die eine Gutenachtgeschichte in einer vertrauten Stimme hören möchten, auch wenn sie nicht dabei sein können.",
+    "facts_title": "Die Fakten",
+    "platforms_label": "Geräte",
+    "price_label": "Preis",
+    "languages_label": "Sprachen",
+    "languages_value": "Deutsch, Englisch, Italienisch, Französisch und Spanisch."
   },
   "notfound": {
     "title": "Im Wald verloren",
