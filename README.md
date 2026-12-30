@@ -20,6 +20,7 @@ GitHub Pages on every merge to `main` (also triggers on `master`).
 templates/            HTML skeletons, {{placeholders}} only, no logic
 i18n/{en,it,fr,de,es}.json   every string on the site, per language
 assets/               css/js/img, copied verbatim
+llms.txt              factual app summary and key links for LLM agents
 scripts/build.py      renderer: templates x 5 languages -> _site
 scripts/check_site.py post-build gate: links, assets, #fragments, CSP rules
 scripts/check_copy.py post-build gate: brand and store copy rules, page structure, RELEASE.md
@@ -163,11 +164,12 @@ GitHub Pages can't send custom response headers, so the site protects itself
 from the inside:
 
 - **Content-Security-Policy** as a `<meta>` tag on every page: everything
-  first-party, no inline code except the one theme script, allowed by its
-  SHA-256 hash (computed in `build.py`, so editing `THEME_SCRIPT` keeps the
-  policy in sync automatically). No `unsafe-inline`, no `eval`, no forms, no
-  `<base>` hijacking. (No `upgrade-insecure-requests`: every URL is relative
-  and Pages forces HTTPS, and it would break the http://localhost preview.)
+  first-party, no executable inline code except the one theme script. The
+  theme script and non-executable JSON-LD blocks are allowed by their SHA-256
+  hashes (computed in `build.py`, so edits keep the policy in sync). No
+  `unsafe-inline`, no `eval`, no forms, no `<base>` hijacking. (No
+  `upgrade-insecure-requests`: every URL is relative and Pages forces HTTPS,
+  and it would break the http://localhost preview.)
 - **Nothing third-party**: fonts are self-hosted, there are no analytics,
   embeds or CDNs. Visitors' IP addresses go to GitHub and nobody else — the
   same promise the app makes.

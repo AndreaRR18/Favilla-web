@@ -14,13 +14,14 @@ Fails (exit 1) on:
 Run:  python3 scripts/check_site.py [_site]
 """
 
+import json
 import os
 import sys
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import STATIC_FILES, THEME_SCRIPT  # noqa: E402
+from build import STATIC_FILES, THEME_SCRIPT, script_hash  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -41,8 +42,10 @@ class Page(HTMLParser):
         self.inline_scripts = []
         self.styled = 0
         self.has_csp = False
+        self.csp = ""
         self._in_script = False
         self._script = []
+        self._script_attrs = {}
 
     def handle_starttag(self, tag, attrs):
         if tag in BALANCED:
@@ -54,6 +57,7 @@ class Page(HTMLParser):
             self.styled += 1
         if tag == "meta" and (a.get("http-equiv") or "").lower() == "content-security-policy":
             self.has_csp = True
+            self.csp = a.get("content", "")
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
         if tag == "link" and a.get("href"):
@@ -70,6 +74,7 @@ class Page(HTMLParser):
             else:
                 self._in_script = True
                 self._script = []
+                self._script_attrs = a
 
     def handle_data(self, data):
         if self._in_script:
@@ -80,7 +85,8 @@ class Page(HTMLParser):
             self.balance[tag] = self.balance.get(tag, 0) - 1
         if tag == "script" and self._in_script:
             self._in_script = False
-            self.inline_scripts.append("".join(self._script))
+            self.inline_scripts.append((self._script_attrs, "".join(self._script)))
+            self._script_attrs = {}
 
 
 def resolve(page_path, url, out):
@@ -129,9 +135,23 @@ def main():
             errors.append(f"{rel}: no Content-Security-Policy meta tag")
         if page.styled:
             errors.append(f"{rel}: {page.styled} inline style attribute(s) (blocked by the CSP)")
-        for script in page.inline_scripts:
-            if script != THEME_SCRIPT:
+        for attrs, script in page.inline_scripts:
+            script_type = attrs.get("type", "").lower()
+            if script == THEME_SCRIPT and not script_type:
+                pass
+            elif script_type == "application/ld+json":
+                try:
+                    data = json.loads(script)
+                except json.JSONDecodeError:
+                    errors.append(f"{rel}: invalid JSON-LD")
+                    continue
+                if not isinstance(data, dict) or not data.get("@context") or not data.get("@type"):
+                    errors.append(f"{rel}: JSON-LD needs @context and @type")
+            else:
                 errors.append(f"{rel}: unexpected inline script (not covered by the CSP hash)")
+                continue
+            if f"'sha256-{script_hash(script)}'" not in page.csp:
+                errors.append(f"{rel}: inline script is not covered by the CSP hash")
         for tag, url in page.resources:
             parsed = urlparse(url)
             if parsed.scheme in ("http", "https") or url.startswith("//"):

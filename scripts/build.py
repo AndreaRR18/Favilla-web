@@ -36,9 +36,9 @@ LANG_CODES = {"en": "EN", "it": "IT", "fr": "FR", "de": "DE", "es": "ES"}
 OG_LOCALES = {"en": "en_US", "it": "it_IT", "fr": "fr_FR", "de": "de_DE", "es": "es_ES"}
 PAGES = {"index": "index.html", "privacy": "privacy.html", "support": "support.html", "404": "404.html"}
 
-# Root files copied verbatim into the published site. Keep the search-engine
-# verification files: they are not pages and must stay live.
-STATIC_FILES = ("google4589d8cf547b5b52.html", "BingSiteAuth.xml")
+# Root files copied verbatim into the published site. Keep verification files
+# and llms.txt: they are not pages and must stay live.
+STATIC_FILES = ("google4589d8cf547b5b52.html", "BingSiteAuth.xml", "llms.txt")
 
 # The wordmark as it appears in nav and footer: lowercase "favilla" with the
 # dot of the i in amber. The dotless i keeps the font's own dot out of the way.
@@ -48,34 +48,47 @@ WORDMARK = (
     'lla</span>'
 )
 
-# The only inline script: it sets the theme before first paint, so there is
-# no flash of the wrong theme. Nothing on the page waits for JavaScript: with
-# scripts blocked the site follows the OS theme and shows everything. Its hash
-# goes into the Content-Security-Policy, so the policy can forbid every other
-# inline script.
+# The only executable inline script: it sets the theme before first paint, so
+# there is no flash of the wrong theme. Nothing on the page waits for JavaScript:
+# with scripts blocked the site follows the OS theme and shows everything. Its
+# hash goes into the Content-Security-Policy. JSON-LD is non-executable and gets
+# its own hash on the home pages that contain it.
 THEME_SCRIPT = (
     '(function(){var d=document.documentElement;'
     'try{var c=localStorage.getItem("fv-theme");'
     'var l=c==="light"||(!c&&matchMedia("(prefers-color-scheme: light)").matches);'
     'd.dataset.theme=l?"light":"dark";}catch(e){d.dataset.theme=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}})();'
 )
-THEME_SCRIPT_HASH = base64.b64encode(hashlib.sha256(THEME_SCRIPT.encode("utf-8")).digest()).decode("ascii")
+
+
+def script_hash(script):
+    """Return the CSP SHA-256 hash for exact inline script text."""
+    return base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode("ascii")
+
+
+THEME_SCRIPT_HASH = script_hash(THEME_SCRIPT)
+
 
 # Content-Security-Policy, delivered as a <meta> tag because GitHub Pages
 # cannot send custom headers. Everything is first-party: fonts are self-hosted,
 # there are no analytics, no embeds and no forms. (`frame-ancestors` is ignored
 # in a <meta> policy, so it is not listed.)
-CSP = "; ".join([
-    "default-src 'none'",
-    f"script-src 'self' 'sha256-{THEME_SCRIPT_HASH}'",
-    "style-src 'self'",
-    "font-src 'self'",
-    "img-src 'self'",
-    "connect-src 'none'",
-    "manifest-src 'self'",
-    "base-uri 'none'",
-    "form-action 'none'",
-])
+def csp_for(*scripts):
+    hashes = " ".join(f"'sha256-{script_hash(script)}'" for script in scripts)
+    return "; ".join([
+        "default-src 'none'",
+        f"script-src 'self' {hashes}",
+        "style-src 'self'",
+        "font-src 'self'",
+        "img-src 'self'",
+        "connect-src 'none'",
+        "manifest-src 'self'",
+        "base-uri 'none'",
+        "form-action 'none'",
+    ])
+
+
+CSP = csp_for(THEME_SCRIPT)
 
 # Six catalog tales shown on the landing page (titles and credits localized).
 TALES = [
@@ -412,6 +425,34 @@ def page_set_url(base_url, page, lang):
     return base_url + prefix + PAGES[page]
 
 
+def mobile_application_json_ld(config, i18n, lang, page_url, store_url, base_url):
+    """Serialize the localized MobileApplication data for one home page."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": i18n["brand.name"],
+        "description": i18n["meta.desc_index"],
+        "url": page_url,
+        "image": base_url + "assets/img/og-image.png",
+        "inLanguage": lang,
+        "operatingSystem": "iOS 26.5, iPadOS 26.5",
+        "applicationCategory": "Books",
+        "isAccessibleForFree": True,
+    }
+    if config.get("publisher_name"):
+        data["author"] = {"@type": "Person", "name": config["publisher_name"]}
+    same_as = [url for url in (store_url, config.get("github_url")) if url]
+    if same_as:
+        data["sameAs"] = same_as
+    if store_url:
+        # The site states that the app is free but configures no single currency.
+        data["offers"] = {"@type": "Offer", "price": "0", "url": store_url}
+    serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return (serialized.replace("&", "\\u0026")
+            .replace("<", "\\u003c")
+            .replace(">", "\\u003e"))
+
+
 # An App Store product link, with or without the country and the name slug:
 # https://apps.apple.com/[<cc>/]app/[<name>/]id<digits>[?query]
 APP_STORE_URL = re.compile(r"""^https://apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[^/?#\s]+/)?id\d+(?:\?[^\s"'<>]*)?$""")
@@ -516,6 +557,7 @@ def build(config, strings, out_dir):
 
             ctx["csp"] = CSP
             ctx["theme_script"] = f"<script>{THEME_SCRIPT}</script>"
+            ctx["json_ld"] = ""
             ctx.update(versions)
 
             # meta
@@ -594,6 +636,11 @@ def build(config, strings, out_dir):
 
             # store badge
             store_url = store_url_for(config.get("app_store_url") or "", lang)
+            if page == "index":
+                json_ld = mobile_application_json_ld(
+                    config, i18n, lang, page_url, store_url, base_url)
+                ctx["json_ld"] = f'<script type="application/ld+json">{json_ld}</script>'
+                ctx["csp"] = csp_for(THEME_SCRIPT, json_ld)
             ctx["badge_attributes"] = (
                 f'href="{esc(store_url)}" rel="noopener noreferrer"'
                 if store_url else 'href="#app" aria-disabled="true"')

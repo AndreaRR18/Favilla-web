@@ -1,0 +1,26 @@
+# Favilla
+
+> Favilla is an iPhone and iPad app for recording bedtime stories in a family's own voice, for the nights when a parent or relative cannot be there.
+
+## Key facts
+
+- Price: free to download.
+- Requires iOS 26.5 or iPadOS 26.5, or later.
+- Languages: English, Italian, French, German and Spanish.
+- No account, ads, analytics or tracking.
+- The voice is recorded by a person and is never synthetic or generated with AI.
+- Some catalog illustrations were generated with AI before inclusion and can be hidden in the app.
+- Recordings stay on the device and, when enabled, in the user's private iCloud. Favilla has no server and does not receive them.
+
+## Links
+
+- [App Store](https://apps.apple.com/it/app/favilla-favole-per-dormire/id6835366387)
+- [Home](https://andrearr18.github.io/Favilla-web/)
+- [English](https://andrearr18.github.io/Favilla-web/)
+- [Italiano](https://andrearr18.github.io/Favilla-web/it/)
+- [Français](https://andrearr18.github.io/Favilla-web/fr/)
+- [Deutsch](https://andrearr18.github.io/Favilla-web/de/)
+- [Español](https://andrearr18.github.io/Favilla-web/es/)
+- [Privacy policy](https://andrearr18.github.io/Favilla-web/privacy.html)
+- [Support](https://andrearr18.github.io/Favilla-web/support.html)
+- [Source code](https://github.com/AndreaRR18/Favilla-web)
