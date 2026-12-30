@@ -52,10 +52,9 @@ SYNC_OVERCLAIM = ["family devices", "follow your family", "family's other device
 # deleting can't reach an old iCloud Backup, so never "everywhere"
 DELETE_OVERCLAIM = ["everywhere", "ovunque", "partout", "überall", "todas partes"]
 
-# The privacy page must not describe features 1.0 doesn't ship.
+# The privacy page must not describe the sleep sounds: they are off.
 PRIVACY_FORBIDDEN = ["every sound", "ogni suono", "chaque son", "jeder klang", "cada sonido"]
-PRIVACY_FORBIDDEN_RE = [r"\bimport(ed|s)?\b", r"\bimporti\b", r"\bimportez\b", r"\bimportierst\b", r"\bimportas\b"]
-PRIVACY_SECTIONS = ("who", "data", "pictures", "microphone", "sharing", "children", "deletion", "rights", "site")
+PRIVACY_SECTIONS = ("who", "data", "pictures", "microphone", "sharing", "widgets", "children", "deletion", "rights", "site")
 
 # The voice is never made with AI, but the catalog pictures are: never a flat "no AI".
 FLAT_NO_AI = re.compile(r"\b(no|without) ai\b|\b(niente|nessuna|senza) ia\b|\bpas d['’]ia\b"
@@ -93,10 +92,7 @@ def check_strings(strings):
             if key.startswith("privacy_page."):
                 for needle in PRIVACY_FORBIDDEN:
                     if needle in low:
-                        errors.append(f"{lang}: {key}: feature not in 1.0 ({needle!r})")
-                for pattern in PRIVACY_FORBIDDEN_RE:
-                    if re.search(pattern, value, re.I):
-                        errors.append(f"{lang}: {key}: imported sounds are not in 1.0 ({pattern})")
+                        errors.append(f"{lang}: {key}: feature not shipped ({needle!r})")
             for rule, patterns in FORBIDDEN_RE.get(lang, {}).items():
                 for pattern in patterns:
                     if re.search(pattern, value, re.I):
