@@ -2,8 +2,8 @@
   "meta": {
     "html_lang": "fr",
     "site_name": "Favilla",
-    "title_index": "Favilla — des histoires du soir avec votre voix",
-    "desc_index": "Enregistrez l'histoire de ce soir avec votre voix. Favilla la garde pour les soirs où vous ne pouvez pas être là : la voix n'est jamais synthétique ni créée par l'IA, et rien ne quitte votre famille.",
+    "title_index": "Favilla — des histoires du soir avec une voix de famille",
+    "desc_index": "Enregistrez l'histoire de ce soir avec votre voix, ou ouvrez celle qu'un proche vous a envoyée. Favilla la garde pour les soirs où vous ne pouvez pas être là : la voix n'est jamais synthétique ni créée par l'IA, et rien ne quitte votre famille.",
     "title_privacy": "Politique de confidentialité — Favilla",
     "desc_privacy": "Ce que Favilla conserve, où, et ce qu'elle ne fait pas. Ni serveurs, ni comptes, ni pistage, ni pub ; les enregistrements restent dans votre iCloud privé.",
     "title_support": "Assistance — Favilla",
@@ -27,9 +27,9 @@
     "support": "Aide"
   },
   "hero": {
-    "h1a": "L'histoire de ce soir, avec votre voix.",
+    "h1a": "L'histoire de ce soir, avec une voix de famille.",
     "h1b": "Même quand vous ne pouvez pas être là.",
-    "lead": "Enregistrez une histoire du soir avec votre propre voix, une seule fois. Les soirs où vous rentrez tard ou où vous voyagez, votre enfant s'endort quand même avec vous : la voix n'est jamais synthétique ni créée par l'IA.",
+    "lead": "Enregistrez une histoire du soir avec votre propre voix, ou ouvrez le message vocal dans lequel un proche l'a lue pour vous. Les soirs où vous rentrez tard ou où vous voyagez, votre enfant s'endort quand même avec une voix de famille : elle n'est jamais synthétique ni créée par l'IA.",
     "badge_label": "iPhone et iPad · Nécessite iOS 26.5",
     "badge_cta": "Télécharger dans l'App Store",
     "badge_note": "Gratuit · sans pub · sans pistage",
@@ -39,11 +39,11 @@
   "how": {
     "title": "Comment ça marche",
     "s1_t": "Enregistrez",
-    "s1_b": "Choisissez un conte du catalogue, ou racontez le vôtre. Un geste, et vous lisez doucement pendant que le téléphone écoute : aucun réglage, rien entre vous et l'histoire.",
+    "s1_b": "Choisissez un conte du catalogue, racontez le vôtre, ou ouvrez la voix qu'un proche vous a envoyée. Si vous trébuchez sur un mot, revenez à cet endroit et enregistrez à nouveau à partir de là : tant que vous ne sauvegardez pas, vous pouvez annuler.",
     "s2_t": "Cela reste à vous",
-    "s2_b": "L'histoire se garde sur votre appareil et, si vous l'utilisez, dans votre iCloud personnel. Elle arrive sur vos autres appareils avec le même compte Apple, et nulle part ailleurs.",
+    "s2_b": "L'histoire se garde sur votre appareil et, si vous l'utilisez, dans votre iCloud personnel. Si quelque chose tourne mal avant l'enregistrement, Favilla vous propose ce que vous avez dit. Elle arrive sur vos autres appareils avec le même compte Apple, et nulle part ailleurs.",
     "s3_t": "Bonne nuit",
-    "s3_b": "Dans la chambre sombre, l'histoire continue toute seule. L'écran reste discret, ne demande rien, et une minuterie peut tout éteindre en douceur."
+    "s3_b": "Dans la chambre sombre, l'histoire continue toute seule. Vous pouvez préparer un programme de deux ou trois histoires, qui s'enchaînent même quand le téléphone est verrouillé. L'écran reste discret et ne demande rien."
   },
   "catalog": {
     "title": "Catalogue",
@@ -53,7 +53,7 @@
   "app": {
     "title": "Dans l'app",
     "stories_t": "Histoires",
-    "stories_b": "Chaque histoire que vous avez racontée, rangée comme sur votre propre étagère, avec un lecteur fait pour le noir, pas pour le bureau.",
+    "stories_b": "Chaque histoire que vous avez racontée ou qu'un proche vous a envoyée, rangée comme sur votre propre étagère, avec un lecteur fait pour le noir, pas pour le bureau.",
     "catalog_t": "Catalogue",
     "catalog_b": "46 contes classiques prêts pour votre voix. Cherchez par titre, filtrez par pays, marquez ceux déjà lus ou enregistrés. Les contes gardent leurs fins d'origine : si votre enfant est sensible, lisez-les d'abord vous-même.",
     "about_t": "À propos",
@@ -72,7 +72,7 @@
   },
   "indie": {
     "title": "Créée par une seule personne.",
-    "body": "Favilla est faite par un seul développeur, pour la même raison pour laquelle vous l'utiliseriez. Pas d'équipe, pas de financement. Si elle offre à votre enfant un soir de plus avec votre voix dedans, son travail est fait."
+    "body": "Favilla est faite par un seul développeur, pour la même raison pour laquelle vous l'utiliseriez. Pas d'équipe, pas de financement. Si elle offre à votre enfant un soir de plus avec une voix de famille dedans, son travail est fait."
   },
   "footer": {
     "paper": "Favilla est un produit indépendant, sans lien avec Apple Inc.",
@@ -139,21 +139,21 @@
     "faq_account_q": "Faut-il un compte ?",
     "faq_account_a": "Non. L'app tourne entièrement sur votre appareil, et les enregistrements arrivent sur vos autres appareils via votre iCloud. Il n'y a aucun compte à créer.",
     "faq_where_q": "Où vont les enregistrements ?",
-    "faq_where_a": "Sur votre appareil d'abord, et dans votre iCloud personnel quand vous êtes connecté. Ils n'arrivent jamais sur un serveur Favilla, parce qu'il n'y en a pas.",
+    "faq_where_a": "Sur votre appareil d'abord, et dans votre iCloud personnel quand vous êtes connecté. Cela vaut aussi pour les voix que vous importez depuis les messages d'un proche. Ils n'arrivent jamais sur un serveur Favilla, parce qu'il n'y en a pas.",
     "faq_mic_q": "Le micro est refusé, ou l'app n'enregistre pas",
     "faq_mic_a": "Dans Enregistrer, touchez Ouvrir Réglages : l'app demande d'abord à un adulte de résoudre une addition, puis ouvre Réglages › Favilla › Microphone. Si un appel ou une autre app utilise le micro, terminez-le et réessayez.",
     "faq_sum_q": "Pourquoi me demande-t-elle une addition ?",
-    "faq_sum_a": "C'est un contrôle pour adultes, demandé avant tout ce qui sort de l'app : le lien vers la politique de confidentialité, le bouton pour nous écrire, le partage, les Réglages. Il ne demande jamais de données personnelles.",
+    "faq_sum_a": "C'est un contrôle pour adultes, demandé avant tout ce qui sort de l'app : le lien vers la politique de confidentialité, le bouton pour nous écrire, le partage, « Envoyer à un proche », les Réglages. Il ne demande jamais de données personnelles.",
     "faq_locked_q": "Puis-je enregistrer avec l'écran verrouillé ?",
     "faq_locked_a": "Oui. L'enregistrement continue en arrière-plan ; iOS affiche l'indicateur du micro et une Live Activity avec Pause et Terminer.",
     "faq_sync_q": "Mes histoires n'apparaissent pas sur un autre appareil",
     "faq_sync_a": "La synchronisation demande Favilla 1.1 ou une version ultérieure sur les deux appareils. Vérifiez qu'ils utilisent le même compte Apple, qu'iCloud est activé pour Favilla (Réglages › votre nom › iCloud) et qu'ils sont tous deux en ligne. La synchronisation peut prendre quelques minutes. Dans À propos, la ligne iCloud indique si elle est active.",
     "faq_share_q": "Comment partager un enregistrement ?",
-    "faq_share_a": "Depuis le lecteur, touchez Partager. Après le contrôle pour adultes, la feuille de partage d'iOS envoie le fichier audio là où vous le choisissez.",
+    "faq_share_a": "Depuis le lecteur, touchez Partager : après le contrôle pour adultes, la feuille de partage d'iOS envoie le fichier audio là où vous le choisissez. « Envoyer à un proche », sur la page du conte, ne partage que le texte — pour que celui qui lit n'ait pas besoin de l'app.",
     "faq_long_q": "Mon texte est coupé",
     "faq_long_a": "Un titre peut compter jusqu'à 100 caractères et le texte d'une histoire jusqu'à 20 000. Le champ vous prévient quand vous atteignez la limite.",
     "faq_ai_q": "Favilla utilise-t-elle l'intelligence artificielle ?",
-    "faq_ai_a": "Jamais pour la voix : l'audio est uniquement ce que vous enregistrez. Les images des contes du catalogue sont générées par l'IA, avant d'entrer dans l'app. Pour les masquer, ouvrez À propos › Illustrations et désactivez « Afficher dans les histoires ».",
+    "faq_ai_a": "Jamais pour la voix : l'audio est uniquement ce que vous enregistrez ou ce qu'un proche vous envoie, jamais synthétique ni créé par l'IA. Les images des contes du catalogue sont générées par l'IA, avant d'entrer dans l'app. Pour les masquer, ouvrez À propos › Illustrations et désactivez « Afficher dans les histoires ».",
     "faq_endings_q": "Les contes conviennent-ils à mon enfant ?",
     "faq_endings_a": "C'est vous qui le savez le mieux. Les contes suivent leurs versions originales, fins comprises : on y trouve parfois des loups, des sorcières, des morts et des punitions. Si votre enfant est sensible, lisez d'abord le conte vous-même, ou écrivez-en un plus doux avec le bouton + du Catalogue.",
     "faq_mistake_q": "J'ai trouvé une erreur, ou quelque chose d'inadapté, dans un conte",
@@ -166,11 +166,30 @@
     "faq_delete_a": "Supprimez une histoire dans l'app (faites-la glisser dans la Bibliothèque) et elle disparaît de l'appareil et, via iCloud, de vos autres appareils. Une sauvegarde iCloud plus ancienne de l'appareil peut encore la contenir jusqu'à ce qu'elle soit remplacée. Désinstaller efface la partie locale ; iCloud se gère dans Réglages › votre nom › iCloud › Gérer le stockage.",
     "contact_t": "Écrivez-nous",
     "contact_email": "E-mail",
-    "contact_hint": "Nous répondons sous quelques jours, en général après le dodo."
+    "contact_hint": "Nous répondons sous quelques jours, en général après le dodo.",
+    "faq_relative_q": "Comment faire lire une histoire à un grand-parent ?",
+    "faq_relative_a": "Ouvrez le conte et touchez « Envoyer à un proche » : après le contrôle pour adultes, le texte part par WhatsApp ou où vous préférez. Le grand-parent le lit dans un message vocal et vous le renvoie. Vous maintenez le message enfoncé, choisissez Partager puis Favilla : l'histoire rejoint la bibliothèque avec son nom. Si Favilla n'apparaît pas dans le menu de partage, enregistrez le fichier dans Fichiers, puis dans Favilla touchez « Importer une voix » et « Choisir un fichier audio ».",
+    "faq_import_q": "Quels fichiers audio puis-je importer ?",
+    "faq_import_a": "Les messages vocaux WhatsApp, les dictaphones et en général tout fichier audio : m4a, mp3, wav, aiff et autres. Il y a deux limites : 60 minutes de durée et 100 Mo de taille. Le fichier est copié et converti sur l'appareil, et l'enregistrement rejoint la bibliothèque avec le nom de la personne qui lit.",
+    "faq_fix_q": "Comment corriger une erreur dans un enregistrement ?",
+    "faq_fix_a": "Pendant l'enregistrement, mettez en pause, reculez de cinq secondes et touchez « Enregistrer à partir d'ici » : ce que vous aviez dit après ce point est remplacé. Une fois l'enregistrement terminé, « Corriger un passage » vous ramène dans l'enregistreur et « Raccourcir » masque le début et la fin. Tant que vous ne sauvegardez pas, « Annuler la correction » revient en arrière.",
+    "faq_unsaved_q": "Où retrouver un enregistrement non sauvegardé ?",
+    "faq_unsaved_a": "À la prochaine ouverture, Favilla vous le propose : touchez « Continuer » pour le reprendre, ou « Plus tard » pour le garder et être demandé la prochaine fois. Si quelque chose tourne mal pendant l'enregistrement — l'espace vient à manquer, par exemple — ce que vous avez dit reste en sécurité et l'app vous le propose. Un enregistrement peut durer jusqu'à une heure.",
+    "faq_lineup_q": "Comment écouter plusieurs histoires à la suite ?",
+    "faq_lineup_a": "Dans la bibliothèque, la première ligne est « Le programme du soir » : choisissez deux ou trois histoires et touchez « Lancer ». Elles s'enchaînent, même quand le téléphone est verrouillé, puis s'arrêtent. Dans À propos › « Quand une histoire se termine », vous pouvez choisir qu'une autre ou deux de plus démarre seule : au début c'est éteint.",
+    "faq_widget_q": "Comment ajouter un widget ou utiliser Siri ?",
+    "faq_widget_a": "Maintenez le doigt sur l'écran d'accueil ou l'écran verrouillé, touchez « Modifier » et ajoutez un widget Favilla : il y en a un pour enregistrer et un pour l'histoire de ce soir. Dans le centre de contrôle, il y a un bouton « Record » qui ouvre l'enregistreur prêt à démarrer. Avec Siri vous pouvez dire « Enregistrer une histoire avec Favilla », « Écouter une histoire avec Favilla » ou « Montre-moi un conte dans Favilla ». Aucun ne lance un enregistrement tout seul."
   },
   "notfound": {
     "title": "Perdus dans la forêt",
     "lead": "Cette page s'est éloignée du chemin et n'a pas encore retrouvé le sien.",
     "cta": "Suivez les miettes de pain vers la maison"
+  },
+  "quick": {
+    "title": "Tout de suite, sans chercher",
+    "widget_t": "Widgets",
+    "widget_b": "Sur l'écran d'accueil et l'écran verrouillé : un geste ouvre l'enregistreur ou l'histoire de ce soir.",
+    "siri_t": "Siri et centre de contrôle",
+    "siri_b": "Une commande vocale ou un bouton du centre de contrôle ouvrent l'app au bon écran. Aucun ne lance un enregistrement tout seul."
   }
 }

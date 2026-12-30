@@ -295,8 +295,8 @@ def check_privacy(rel, root, errors):
         errors.append(f"{rel}: #who shows {len(who.all(cls='row'))} rows, expected name and email only")
 
 
-FAQ = ("download", "account", "where", "mic", "sum", "locked", "sync", "share", "long", "ai",
-       "endings", "mistake", "languages", "fireflies", "delete")
+FAQ = ("download", "account", "where", "mic", "sum", "locked", "sync", "share", "relative", "import",
+       "long", "fix", "unsaved", "lineup", "widget", "ai", "endings", "mistake", "languages", "fireflies", "delete")
 
 
 def check_support(rel, root, errors, config):
